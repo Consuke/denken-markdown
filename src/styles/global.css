@@ -454,6 +454,11 @@ main.shell {
   background: #f6f6f6;
   font-size: 0.85rem;
 }
+.article-body pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
 .prose table {
   border-collapse: collapse;
   width: 100%;

@@ -60,7 +60,7 @@ Always build through the npm scripts and never call `astro build` directly. Runn
 ## Current state to be aware of
 
 - The three fictional `sample-*.md` question files are fixtures for `content.test.ts` and `navigation.test.ts`, and the two `src/content/articles/sample-*.md` files are fixtures for `articles.test.ts` and `tests/e2e/articles.spec.ts`. Do not delete them.
-- One real article is published (`complex-numbers-ac-circuits`).
+- Three real articles are published (`complex-numbers-ac-circuits`, `reactive-power-supply-consumption`, `ai-study-guide`).
 - Local E2E: Astro auto-backgrounds `astro preview` when it detects an AI agent, which makes Playwright's webServer exit early. Run with `env -u CLAUDECODE -u CLAUDE_CODE_ENTRYPOINT -u AI_AGENT CI=1 PLAYWRIGHT_BROWSERS_PATH=0 npx playwright test` after `npm run build:preview`.
 - All 140 real secondary questions (2013–2026) are `published`. The import tests (`archive-import.test.ts`, `pdf-import.test.ts`) assert this for 2017–2026.
 - Primary stage: 2020–2026 (all years the official site lists) are imported and `published` (30 files per year, see `docs/IMPORT-PRIMARY.md`). Blanks are written `［(1)］`, the answer group is `### 問Nの解答群`, and `## 解答` lists the official symbol plus the option text. The official site lists primary PDFs only for 2020–2026; older years need user-supplied PDFs. The PDFs' text layer drops Ω/Greek glyphs from CenturyOldstyle, so check math-heavy pages against page images. The 2020 and 2021 question PDFs have no text layer at all (transcribed from page images).
