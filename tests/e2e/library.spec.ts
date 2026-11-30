@@ -278,7 +278,9 @@ test('ホームでAI解説向けのサイトであることを示す', async ({ 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     '過去問を、そのままAIに解説させる。',
   );
-  await expect(page.getByRole('heading', { name: '使い方' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: '使い方', exact: true }),
+  ).toBeVisible();
   await expect(page.locator('.steps li')).toHaveCount(3);
   const hero = page.locator('.hero');
   await expect(
