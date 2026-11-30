@@ -28,6 +28,9 @@ test('ヘッダーから記事一覧・記事・関連問題・次の記事へ�
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     article.data.title,
   );
+  await expect(
+    page.locator('.meta-line').getByRole('link', { name: 'るーと' }),
+  ).toHaveAttribute('href', '/about/#operator');
   await expect(page.locator('.article-body math').first()).toBeAttached();
   expect(
     await page
@@ -80,6 +83,14 @@ test('カテゴリ・タグ・分野ページに記事が出る', async ({ page 
     articles.filter((entry) => entry.data.tags.includes('ac-circuits')).length,
   );
   await page.goto('/topics/feedback/');
+  const guide = page.locator('.index-guide');
+  await expect(
+    guide.getByRole('heading', { name: 'フィードバックについて' }),
+  ).toBeVisible();
+  await expect(guide.locator('.guide-details')).not.toHaveAttribute('open', '');
+  await guide.locator('.guide-details summary').click();
+  await expect(guide.locator('.guide-stats')).toContainText('機械・制御で');
+  await expect(guide.locator('.guide-details math').first()).toBeVisible();
   await expect(
     page
       .locator('.index-articles')

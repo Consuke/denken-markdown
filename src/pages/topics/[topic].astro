@@ -1,5 +1,6 @@
 ---
 import QuestionIndex from '../../components/QuestionIndex.astro';
+import IndexGuide from '../../components/IndexGuide.astro';
 import { getVisibleQuestions, type Question } from '../../lib/questions';
 import { topics, topicSlugs, type Topic } from '../../lib/taxonomy';
 import { getVisibleArticles, type Article } from '../../lib/articles';
@@ -39,4 +40,12 @@ const title = `${topics[topic].label}の問題`;
     { label: '問題一覧', href: '/questions/' },
     { label: topics[topic].label },
   ]}
-/>
+>
+  <IndexGuide
+    slot="intro"
+    kind="topics"
+    slug={topic}
+    label={topics[topic].label}
+    questions={questions}
+  />
+</QuestionIndex>

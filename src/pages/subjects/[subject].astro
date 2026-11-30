@@ -1,5 +1,6 @@
 ---
 import QuestionIndex from '../../components/QuestionIndex.astro';
+import IndexGuide from '../../components/IndexGuide.astro';
 import { getVisibleQuestions, type Question } from '../../lib/questions';
 import {
   examStages,
@@ -39,4 +40,12 @@ const title = `${stage}「${subjects[subject].label}」の問題`;
     { label: '問題一覧', href: '/questions/' },
     { label: `${stage} ${subjects[subject].label}` },
   ]}
-/>
+>
+  <IndexGuide
+    slot="intro"
+    kind="subjects"
+    slug={subject}
+    label={`${stage} ${subjects[subject].label}`}
+    questions={questions}
+  />
+</QuestionIndex>

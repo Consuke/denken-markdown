@@ -42,6 +42,7 @@ const jumpLabel = groupBy[0] === 'year' ? '年度へ移動' : '科目へ移動';
       <h1>{title}</h1>
       <span class="question-count">{questions.length}問</span>
     </header>
+    <slot name="intro" />
     <details class="browse-options">
       <summary>科目・年度・分野を選ぶ</summary>
       <BrowseFilters />

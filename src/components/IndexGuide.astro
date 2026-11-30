@@ -1,0 +1,34 @@
+---
+import {
+  questionStatsText,
+  renderGuide,
+  type GuideKind,
+} from '../lib/index-guides';
+import type { Question } from '../lib/questions';
+interface Props {
+  kind: GuideKind;
+  slug: string;
+  /** 見出しに使う名前。例: 「電力系統」 */
+  label: string;
+  questions: Question[];
+}
+const { kind, slug, label, questions } = Astro.props;
+const guide = await renderGuide(kind, slug);
+const stats = questionStatsText(questions);
+---
+
+{guide && (
+  <section class="index-guide" aria-labelledby="index-guide-title">
+    <h2 id="index-guide-title">{label}について</h2>
+    <div class="prose" set:html={guide.lead} />
+    {(guide.rest || stats) && (
+      <details class="guide-details">
+        <summary>出題の傾向と押さえるポイント</summary>
+        <div class="prose">
+          {stats && <p class="guide-stats">{stats}</p>}
+          <Fragment set:html={guide.rest} />
+        </div>
+      </details>
+    )}
+  </section>
+)}

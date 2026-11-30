@@ -12,6 +12,7 @@ import { addHeadingIds } from '../../lib/article-toc';
 import { parseArticleBody } from '../../lib/markdown-export';
 import { renderSection } from '../../lib/render-section';
 import { safeJson } from '../../lib/safe-json';
+import { siteAuthor } from '../../lib/site';
 import { articleCategories } from '../../lib/taxonomy';
 
 export async function getStaticPaths() {
@@ -74,6 +75,9 @@ const formatDate = (date: string) => date.replaceAll('-', '/');
       <div class="question-meta">
         <p class="meta-line">
           <a href={`/articles/category/${data.category}/`}>{category}</a>
+          <span>
+            著者 <a href={siteAuthor.path}>{siteAuthor.name}</a>
+          </span>
           <span>
             公開{' '}
             <time datetime={data.publishedAt}>

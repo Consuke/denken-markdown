@@ -458,6 +458,9 @@ test('案内ページと404、プレビューのSEO設定', async ({ page }) => 
     expect(canonical.protocol).toBe('https:');
     expect(canonical.pathname).toBe(url);
   }
+  await page.goto('/about/');
+  await expect(page.locator('#operator')).toHaveText('運営者');
+  await expect(page.locator('.update-history li').first()).toBeVisible();
   const response = await page.goto('/no-such-page/');
   expect(response?.status()).toBe(404);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(

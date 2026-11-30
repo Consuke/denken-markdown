@@ -5,7 +5,7 @@ import '../styles/global.css';
 import 'katex/dist/katex.min.css';
 import { isContentPreview } from '../lib/questions';
 import { safeJson } from '../lib/safe-json';
-import { siteName, defaultDescription } from '../lib/site';
+import { siteAuthor, siteName, defaultDescription } from '../lib/site';
 
 interface Props {
   title: string;
@@ -79,6 +79,11 @@ const preventIndexing =
             inLanguage: 'ja',
             mainEntityOfPage: canonical.href,
             image: new URL('/og.png', Astro.site).href,
+            author: {
+              '@type': 'Person',
+              name: siteAuthor.name,
+              url: new URL(siteAuthor.path, Astro.site).href,
+            },
             publisher: { '@type': 'Organization', name: siteName },
           })}
         />

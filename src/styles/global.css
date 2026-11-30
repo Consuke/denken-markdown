@@ -766,6 +766,38 @@ main.shell {
   font-size: 0.85rem;
   line-height: 1.7;
 }
+.index-guide {
+  margin-bottom: 1rem;
+}
+.index-guide > h2 {
+  margin: 0.5rem 0 0.25rem;
+  font-size: 1.05rem;
+}
+.index-guide .prose > :first-child {
+  margin-top: 0;
+}
+.guide-details {
+  margin-top: 0.25rem;
+}
+.guide-details > summary {
+  width: fit-content;
+  min-height: 36px;
+  padding-block: 0.3rem;
+  color: #175ca0;
+  cursor: pointer;
+}
+.guide-details > .prose {
+  padding-left: 1rem;
+  border-left: 1px solid var(--line);
+}
+.guide-details h3 {
+  margin: 1rem 0 0.4rem;
+  font-size: 0.95rem;
+}
+.guide-stats {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
 .index-articles {
   margin-bottom: 1.5rem;
   padding: 0.25rem 1rem 0.5rem;
@@ -849,4 +881,8 @@ main.shell {
 .article-toc .toc-sub {
   margin-left: 1rem;
   list-style: circle;
+}
+.update-history time {
+  margin-right: 0.5em;
+  font-weight: 600;
 }
