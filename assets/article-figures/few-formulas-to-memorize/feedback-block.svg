@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="300" viewBox="0 0 680 300" font-family="'Noto Sans CJK JP', 'Hiragino Kaku Gothic ProN', sans-serif" font-size="16" fill="#222222">
+<rect width="680" height="300" fill="#ffffff"/>
+<line x1="30.0" y1="100.0" x2="122.0" y2="100.0" stroke="#222222" stroke-width="2"/>
+<polygon points="132.0,100.0 122.0,104.5 122.0,95.5" fill="#222222"/>
+<text x="40" y="86" font-size="16">入力 <tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">R</tspan>(s)</text>
+<circle cx="150" cy="100" r="18" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="122" y="78" font-size="18">＋</text>
+<text x="158" y="142" font-size="20">−</text>
+<line x1="168.0" y1="100.0" x2="280.0" y2="100.0" stroke="#222222" stroke-width="2"/>
+<polygon points="290.0,100.0 280.0,104.5 280.0,95.5" fill="#222222"/>
+<text x="200" y="86" font-size="16">偏差 <tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">E</tspan>(s)</text>
+<rect x="290" y="68" width="120" height="64" rx="4" fill="#f4f8fc" stroke="#175ca0" stroke-width="2"/>
+<text x="350.0" y="106.0" font-size="19" text-anchor="middle"><tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">G</tspan>(s)</text>
+<line x1="410.0" y1="100.0" x2="630.0" y2="100.0" stroke="#222222" stroke-width="2"/>
+<polygon points="640.0,100.0 630.0,104.5 630.0,95.5" fill="#222222"/>
+<text x="520" y="86" font-size="16">出力 <tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">C</tspan>(s)</text>
+<circle cx="490" cy="100" r="4" fill="#222222"/>
+<line x1="490.0" y1="100.0" x2="490.0" y2="210.0" stroke="#222222" stroke-width="2"/>
+<line x1="490.0" y1="210.0" x2="420.0" y2="210.0" stroke="#222222" stroke-width="2"/>
+<polygon points="410.0,210.0 420.0,205.5 420.0,214.5" fill="#222222"/>
+<rect x="290" y="178" width="120" height="64" rx="4" fill="#f4f8fc" stroke="#175ca0" stroke-width="2"/>
+<text x="350.0" y="216.0" font-size="19" text-anchor="middle"><tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">H</tspan>(s)</text>
+<line x1="290.0" y1="210.0" x2="150.0" y2="210.0" stroke="#222222" stroke-width="2"/>
+<line x1="150.0" y1="210.0" x2="150.0" y2="128.0" stroke="#222222" stroke-width="2"/>
+<polygon points="150.0,118.0 154.5,128.0 145.5,128.0" fill="#222222"/>
+<text x="30" y="286" font-size="15"><tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">E</tspan>＝<tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">R</tspan>−<tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">HC</tspan>、<tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">C</tspan>＝<tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">GE</tspan> の2本を立てて <tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">E</tspan> を消すだけ</text>
+</svg>

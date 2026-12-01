@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="330" viewBox="0 0 680 330" font-family="'Noto Sans CJK JP', 'Hiragino Kaku Gothic ProN', sans-serif" font-size="16" fill="#222222">
+<rect width="680" height="330" fill="#ffffff"/>
+<rect x="92" y="70" width="16" height="200" fill="#c9ced6"/>
+<rect x="572" y="70" width="16" height="200" fill="#c9ced6"/>
+<line x1="100.0" y1="80.0" x2="580.0" y2="80.0" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path d="M100.0,80.0 L104.8,85.1 L109.6,90.2 L114.4,95.1 L119.2,100.0 L124.0,104.7 L128.8,109.3 L133.6,113.9 L138.4,118.3 L143.2,122.6 L148.0,126.8 L152.8,130.9 L157.6,134.9 L162.4,138.8 L167.2,142.6 L172.0,146.3 L176.8,149.9 L181.6,153.4 L186.4,156.8 L191.2,160.0 L196.0,163.2 L200.8,166.3 L205.6,169.2 L210.4,172.1 L215.2,174.8 L220.0,177.5 L224.8,180.0 L229.6,182.5 L234.4,184.8 L239.2,187.1 L244.0,189.2 L248.8,191.2 L253.6,193.2 L258.4,195.0 L263.2,196.7 L268.0,198.3 L272.8,199.8 L277.6,201.2 L282.4,202.5 L287.2,203.7 L292.0,204.8 L296.8,205.8 L301.6,206.7 L306.4,207.5 L311.2,208.1 L316.0,208.7 L320.8,209.2 L325.6,209.5 L330.4,209.8 L335.2,209.9 L340.0,210.0 L344.8,209.9 L349.6,209.8 L354.4,209.5 L359.2,209.2 L364.0,208.7 L368.8,208.1 L373.6,207.5 L378.4,206.7 L383.2,205.8 L388.0,204.8 L392.8,203.7 L397.6,202.5 L402.4,201.2 L407.2,199.8 L412.0,198.3 L416.8,196.7 L421.6,195.0 L426.4,193.2 L431.2,191.2 L436.0,189.2 L440.8,187.1 L445.6,184.8 L450.4,182.5 L455.2,180.0 L460.0,177.5 L464.8,174.8 L469.6,172.1 L474.4,169.2 L479.2,166.3 L484.0,163.2 L488.8,160.0 L493.6,156.8 L498.4,153.4 L503.2,149.9 L508.0,146.3 L512.8,142.6 L517.6,138.8 L522.4,134.9 L527.2,130.9 L532.0,126.8 L536.8,122.6 L541.6,118.3 L546.4,113.9 L551.2,109.3 L556.0,104.7 L560.8,100.0 L565.6,95.1 L570.4,90.2 L575.2,85.1 L580.0,80.0" fill="none" stroke="#175ca0" stroke-width="3"/>
+<line x1="340.0" y1="84.0" x2="340.0" y2="199.0" stroke="#d9480f" stroke-width="2"/>
+<polygon points="340.0,208.0 335.9,199.0 344.1,199.0" fill="#d9480f"/>
+<text x="350.0" y="151.0" font-size="17" fill="#d9480f">たるみ <tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">D</tspan></text>
+<line x1="340.0" y1="210.0" x2="450.0" y2="210.0" stroke="#2b8a3e" stroke-width="2.5"/>
+<polygon points="460.0,210.0 450.0,214.5 450.0,205.5" fill="#2b8a3e"/>
+<text x="468.0" y="216" font-size="16" fill="#2b8a3e">水平張力 <tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">T</tspan></text>
+<line x1="340.0" y1="210.0" x2="230.0" y2="210.0" stroke="#2b8a3e" stroke-width="2.5"/>
+<polygon points="220.0,210.0 230.0,205.5 230.0,214.5" fill="#2b8a3e"/>
+<line x1="340.0" y1="290.0" x2="109.0" y2="290.0" stroke="#222222" stroke-width="1.5"/>
+<polygon points="100.0,290.0 109.0,285.9 109.0,294.1" fill="#222222"/>
+<line x1="340.0" y1="290.0" x2="571.0" y2="290.0" stroke="#222222" stroke-width="1.5"/>
+<polygon points="580.0,290.0 571.0,294.1 571.0,285.9" fill="#222222"/>
+<text x="340.0" y="280" font-size="17" text-anchor="middle">径間 <tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">S</tspan></text>
+<text x="110" y="58" font-size="15">電線1 mあたりの重さ（荷重）<tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">W</tspan>、電線の実長 <tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">L</tspan></text>
+</svg>

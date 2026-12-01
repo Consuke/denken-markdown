@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="300" viewBox="0 0 680 300" font-family="'Noto Sans CJK JP', 'Hiragino Kaku Gothic ProN', sans-serif" font-size="16" fill="#222222">
+<rect width="680" height="300" fill="#ffffff"/>
+<circle cx="60" cy="70" r="5" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<circle cx="60" cy="210" r="5" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<line x1="65.0" y1="70.0" x2="230.0" y2="70.0" stroke="#222222" stroke-width="2"/>
+<line x1="65.0" y1="210.0" x2="600.0" y2="210.0" stroke="#222222" stroke-width="2"/>
+<line x1="150.0" y1="70.0" x2="150.0" y2="110.0" stroke="#222222" stroke-width="2"/>
+<rect x="110" y="110" width="80" height="60" rx="4" fill="#f4f8fc" stroke="#175ca0" stroke-width="2"/>
+<text x="150.0" y="146.0" font-size="18" text-anchor="middle"><tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">Y</tspan><tspan font-size="0.7em" dy="0.25em">0</tspan><tspan dy="-0.25em">​</tspan></text>
+<line x1="150.0" y1="170.0" x2="150.0" y2="210.0" stroke="#222222" stroke-width="2"/>
+<text x="150" y="240" font-size="14" text-anchor="middle">励磁アドミタンス</text>
+<rect x="230" y="48" width="130" height="44" rx="4" fill="#f4f8fc" stroke="#175ca0" stroke-width="2"/>
+<text x="295.0" y="76.0" font-size="16" text-anchor="middle"><tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">r</tspan><tspan font-size="0.7em" dy="0.25em">1</tspan><tspan dy="-0.25em">​</tspan>＋<tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">r</tspan><tspan font-size="0.7em" dy="0.25em">2</tspan><tspan dy="-0.25em">​</tspan>′</text>
+<line x1="360.0" y1="70.0" x2="400.0" y2="70.0" stroke="#222222" stroke-width="2"/>
+<rect x="400" y="48" width="130" height="44" rx="4" fill="#f4f8fc" stroke="#175ca0" stroke-width="2"/>
+<text x="465.0" y="76.0" font-size="16" text-anchor="middle">j(<tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">x</tspan><tspan font-size="0.7em" dy="0.25em">1</tspan><tspan dy="-0.25em">​</tspan>＋<tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">x</tspan><tspan font-size="0.7em" dy="0.25em">2</tspan><tspan dy="-0.25em">​</tspan>′)</text>
+<line x1="530.0" y1="70.0" x2="600.0" y2="70.0" stroke="#222222" stroke-width="2"/>
+<text x="380" y="36" font-size="14" text-anchor="middle">巻線の抵抗と漏れリアクタンス（二次側を一次側に換算）</text>
+<line x1="600.0" y1="70.0" x2="600.0" y2="110.0" stroke="#222222" stroke-width="2"/>
+<rect x="580" y="110" width="40" height="60" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="634" y="146" font-size="15">負荷</text>
+<line x1="600.0" y1="170.0" x2="600.0" y2="210.0" stroke="#222222" stroke-width="2"/>
+<text x="40" y="146.0" font-size="17" text-anchor="end"><tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">V</tspan><tspan font-size="0.7em" dy="0.25em">1</tspan><tspan dy="-0.25em">​</tspan></text>
+<text x="566" y="146.0" font-size="17" text-anchor="end"><tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">V</tspan><tspan font-size="0.7em" dy="0.25em">2</tspan><tspan dy="-0.25em">​</tspan>′</text>
+<line x1="80.0" y1="56.0" x2="112.0" y2="56.0" stroke="#d9480f" stroke-width="2"/>
+<polygon points="120.0,56.0 112.0,59.6 112.0,52.4" fill="#d9480f"/>
+<text x="82" y="48" font-size="15" fill="#d9480f"><tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">I</tspan><tspan font-size="0.7em" dy="0.25em">1</tspan><tspan dy="-0.25em">​</tspan></text>
+<line x1="204.0" y1="116.0" x2="204.0" y2="142.0" stroke="#d9480f" stroke-width="2"/>
+<polygon points="204.0,150.0 200.4,142.0 207.6,142.0" fill="#d9480f"/>
+<text x="212" y="140" font-size="15" fill="#d9480f"><tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">I</tspan><tspan font-size="0.7em" dy="0.25em">0</tspan><tspan dy="-0.25em">​</tspan></text>
+<line x1="545.0" y1="84.0" x2="577.0" y2="84.0" stroke="#d9480f" stroke-width="2"/>
+<polygon points="585.0,84.0 577.0,87.6 577.0,80.4" fill="#d9480f"/>
+<text x="548" y="104" font-size="15" fill="#d9480f"><tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">I</tspan><tspan font-size="0.7em" dy="0.25em">2</tspan><tspan dy="-0.25em">​</tspan>′</text>
+<text x="24" y="284" font-size="15">簡易等価回路。試験結果の数値を書き込めば、何が求まるかが見えてくる。</text>
+</svg>
