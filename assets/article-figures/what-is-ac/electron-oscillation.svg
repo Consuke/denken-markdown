@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="470" viewBox="0 0 720 470" font-family="'Noto Sans CJK JP', 'Hiragino Kaku Gothic ProN', sans-serif" font-size="16" fill="#222222">
+<rect width="720" height="470" fill="#ffffff"/>
+<text x="24" y="32" font-size="17" font-weight="bold">電流（電子の流れ）の向きと大きさ</text>
+<line x1="70" y1="120" x2="670" y2="120" stroke="#d6d6d6" stroke-width="1.5"/>
+<line x1="70" y1="30" x2="70" y2="210" stroke="#d6d6d6" stroke-width="1.5"/>
+<text x="674" y="125" font-size="15">時間</text>
+<text x="62" y="55" font-size="14" text-anchor="end">右向き</text>
+<text x="62" y="195" font-size="14" text-anchor="end">左向き</text>
+<path d="M70.0,120.0 L73.6,117.3 L77.2,114.5 L80.9,111.8 L84.5,109.0 L88.1,106.3 L91.8,103.7 L95.4,101.0 L99.0,98.4 L102.6,95.8 L106.2,93.2 L109.9,90.7 L113.5,88.2 L117.1,85.8 L120.8,83.4 L124.4,81.1 L128.0,78.9 L131.6,76.7 L135.2,74.5 L138.9,72.5 L142.5,70.5 L146.1,68.6 L149.8,66.8 L153.4,65.0 L157.0,63.4 L160.6,61.8 L164.2,60.3 L167.9,58.9 L171.5,57.6 L175.1,56.4 L178.8,55.3 L182.4,54.3 L186.0,53.4 L189.6,52.6 L193.2,51.9 L196.9,51.3 L200.5,50.9 L204.1,50.5 L207.8,50.2 L211.4,50.1 L215.0,50.0 L218.6,50.1 L222.2,50.2 L225.9,50.5 L229.5,50.9 L233.1,51.3 L236.8,51.9 L240.4,52.6 L244.0,53.4 L247.6,54.3 L251.2,55.3 L254.9,56.4 L258.5,57.6 L262.1,58.9 L265.8,60.3 L269.4,61.8 L273.0,63.4 L276.6,65.0 L280.2,66.8 L283.9,68.6 L287.5,70.5 L291.1,72.5 L294.8,74.5 L298.4,76.7 L302.0,78.9 L305.6,81.1 L309.2,83.4 L312.9,85.8 L316.5,88.2 L320.1,90.7 L323.8,93.2 L327.4,95.8 L331.0,98.4 L334.6,101.0 L338.2,103.7 L341.9,106.3 L345.5,109.0 L349.1,111.8 L352.8,114.5 L356.4,117.3 L360.0,120.0 L363.6,122.7 L367.2,125.5 L370.9,128.2 L374.5,131.0 L378.1,133.7 L381.8,136.3 L385.4,139.0 L389.0,141.6 L392.6,144.2 L396.2,146.8 L399.9,149.3 L403.5,151.8 L407.1,154.2 L410.8,156.6 L414.4,158.9 L418.0,161.1 L421.6,163.3 L425.2,165.5 L428.9,167.5 L432.5,169.5 L436.1,171.4 L439.8,173.2 L443.4,175.0 L447.0,176.6 L450.6,178.2 L454.2,179.7 L457.9,181.1 L461.5,182.4 L465.1,183.6 L468.8,184.7 L472.4,185.7 L476.0,186.6 L479.6,187.4 L483.2,188.1 L486.9,188.7 L490.5,189.1 L494.1,189.5 L497.8,189.8 L501.4,189.9 L505.0,190.0 L508.6,189.9 L512.2,189.8 L515.9,189.5 L519.5,189.1 L523.1,188.7 L526.8,188.1 L530.4,187.4 L534.0,186.6 L537.6,185.7 L541.2,184.7 L544.9,183.6 L548.5,182.4 L552.1,181.1 L555.8,179.7 L559.4,178.2 L563.0,176.6 L566.6,175.0 L570.2,173.2 L573.9,171.4 L577.5,169.5 L581.1,167.5 L584.8,165.5 L588.4,163.3 L592.0,161.1 L595.6,158.9 L599.2,156.6 L602.9,154.2 L606.5,151.8 L610.1,149.3 L613.8,146.8 L617.4,144.2 L621.0,141.6 L624.6,139.0 L628.2,136.3 L631.9,133.7 L635.5,131.0 L639.1,128.2 L642.8,125.5 L646.4,122.7 L650.0,120.0" fill="none" stroke="#175ca0" stroke-width="3"/>
+<line x1="70.0" y1="120.0" x2="70.0" y2="248" stroke="#9aa5b1" stroke-width="1.2" stroke-dasharray="4 4"/>
+<circle cx="70.0" cy="120.0" r="5" fill="#175ca0"/>
+<rect x="18.0" y="260" width="104" height="44" rx="6" fill="#f3e3d3" stroke="#b5651d" stroke-width="1.5"/>
+<circle cx="36.0" cy="272.0" r="4.5" fill="#9aa5b1"/>
+<circle cx="58.0" cy="290.0" r="4.5" fill="#9aa5b1"/>
+<circle cx="86.0" cy="270.0" r="4.5" fill="#9aa5b1"/>
+<circle cx="108.0" cy="288.0" r="4.5" fill="#9aa5b1"/>
+<circle cx="34.0" cy="292.0" r="4.5" fill="#9aa5b1"/>
+<circle cx="94.0" cy="292.0" r="4.5" fill="#9aa5b1"/>
+<line x1="70.0" y1="260" x2="70.0" y2="304" stroke="#555" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="52.0" cy="281" r="6.5" fill="#175ca0"/>
+<text x="70.0" y="332" font-size="14" text-anchor="middle" fill="#d9480f">（向きが変わる）</text>
+<text x="70.0" y="360" font-size="15" text-anchor="middle">止まる</text>
+<line x1="215.0" y1="50.0" x2="215.0" y2="248" stroke="#9aa5b1" stroke-width="1.2" stroke-dasharray="4 4"/>
+<circle cx="215.0" cy="50.0" r="5" fill="#175ca0"/>
+<rect x="163.0" y="260" width="104" height="44" rx="6" fill="#f3e3d3" stroke="#b5651d" stroke-width="1.5"/>
+<circle cx="181.0" cy="272.0" r="4.5" fill="#9aa5b1"/>
+<circle cx="203.0" cy="290.0" r="4.5" fill="#9aa5b1"/>
+<circle cx="231.0" cy="270.0" r="4.5" fill="#9aa5b1"/>
+<circle cx="253.0" cy="288.0" r="4.5" fill="#9aa5b1"/>
+<circle cx="179.0" cy="292.0" r="4.5" fill="#9aa5b1"/>
+<circle cx="239.0" cy="292.0" r="4.5" fill="#9aa5b1"/>
+<line x1="215.0" y1="260" x2="215.0" y2="304" stroke="#555" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="215.0" cy="281" r="6.5" fill="#175ca0"/>
+<line x1="185.0" y1="326.0" x2="235.0" y2="326.0" stroke="#d9480f" stroke-width="3"/>
+<polygon points="245.0,326.0 235.0,330.5 235.0,321.5" fill="#d9480f"/>
+<text x="215.0" y="360" font-size="15" text-anchor="middle">右へ最も速く</text>
+<line x1="360.0" y1="120.0" x2="360.0" y2="248" stroke="#9aa5b1" stroke-width="1.2" stroke-dasharray="4 4"/>
+<circle cx="360.0" cy="120.0" r="5" fill="#175ca0"/>
+<rect x="308.0" y="260" width="104" height="44" rx="6" fill="#f3e3d3" stroke="#b5651d" stroke-width="1.5"/>
+<circle cx="326.0" cy="272.0" r="4.5" fill="#9aa5b1"/>
+<circle cx="348.0" cy="290.0" r="4.5" fill="#9aa5b1"/>
+<circle cx="376.0" cy="270.0" r="4.5" fill="#9aa5b1"/>
+<circle cx="398.0" cy="288.0" r="4.5" fill="#9aa5b1"/>
+<circle cx="324.0" cy="292.0" r="4.5" fill="#9aa5b1"/>
+<circle cx="384.0" cy="292.0" r="4.5" fill="#9aa5b1"/>
+<line x1="360.0" y1="260" x2="360.0" y2="304" stroke="#555" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="378.0" cy="281" r="6.5" fill="#175ca0"/>
+<text x="360.0" y="332" font-size="14" text-anchor="middle" fill="#d9480f">（向きが変わる）</text>
+<text x="360.0" y="360" font-size="15" text-anchor="middle">止まる</text>
+<line x1="505.0" y1="190.0" x2="505.0" y2="248" stroke="#9aa5b1" stroke-width="1.2" stroke-dasharray="4 4"/>
+<circle cx="505.0" cy="190.0" r="5" fill="#175ca0"/>
+<rect x="453.0" y="260" width="104" height="44" rx="6" fill="#f3e3d3" stroke="#b5651d" stroke-width="1.5"/>
+<circle cx="471.0" cy="272.0" r="4.5" fill="#9aa5b1"/>
+<circle cx="493.0" cy="290.0" r="4.5" fill="#9aa5b1"/>
+<circle cx="521.0" cy="270.0" r="4.5" fill="#9aa5b1"/>
+<circle cx="543.0" cy="288.0" r="4.5" fill="#9aa5b1"/>
+<circle cx="469.0" cy="292.0" r="4.5" fill="#9aa5b1"/>
+<circle cx="529.0" cy="292.0" r="4.5" fill="#9aa5b1"/>
+<line x1="505.0" y1="260" x2="505.0" y2="304" stroke="#555" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="505.0" cy="281" r="6.5" fill="#175ca0"/>
+<line x1="535.0" y1="326.0" x2="485.0" y2="326.0" stroke="#d9480f" stroke-width="3"/>
+<polygon points="475.0,326.0 485.0,321.5 485.0,330.5" fill="#d9480f"/>
+<text x="505.0" y="360" font-size="15" text-anchor="middle">左へ最も速く</text>
+<line x1="650.0" y1="120.0" x2="650.0" y2="248" stroke="#9aa5b1" stroke-width="1.2" stroke-dasharray="4 4"/>
+<circle cx="650.0" cy="120.0" r="5" fill="#175ca0"/>
+<rect x="598.0" y="260" width="104" height="44" rx="6" fill="#f3e3d3" stroke="#b5651d" stroke-width="1.5"/>
+<circle cx="616.0" cy="272.0" r="4.5" fill="#9aa5b1"/>
+<circle cx="638.0" cy="290.0" r="4.5" fill="#9aa5b1"/>
+<circle cx="666.0" cy="270.0" r="4.5" fill="#9aa5b1"/>
+<circle cx="688.0" cy="288.0" r="4.5" fill="#9aa5b1"/>
+<circle cx="614.0" cy="292.0" r="4.5" fill="#9aa5b1"/>
+<circle cx="674.0" cy="292.0" r="4.5" fill="#9aa5b1"/>
+<line x1="650.0" y1="260" x2="650.0" y2="304" stroke="#555" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="632.0" cy="281" r="6.5" fill="#175ca0"/>
+<text x="650.0" y="332" font-size="14" text-anchor="middle" fill="#d9480f">（向きが変わる）</text>
+<text x="650.0" y="360" font-size="15" text-anchor="middle">止まる</text>
+<text x="24" y="418" font-size="14">青い電子に注目すると、右へ動いて止まり、左へ戻って止まる。同じ場所の近くを行ったり来たりするだけ。</text>
+<text x="24" y="442" font-size="14">グラフの高さは「その瞬間に、どちら向きに、どれだけ流れているか」（＝電流）を表す。</text>
+</svg>

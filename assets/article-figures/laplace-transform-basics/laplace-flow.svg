@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" font-family="'Noto Sans CJK JP', 'Hiragino Kaku Gothic ProN', sans-serif" font-size="16" fill="#222222">
+<rect width="720" height="300" fill="#ffffff"/>
+<rect x="30" y="40" width="240" height="86" rx="8" fill="#f4f8fc" stroke="#175ca0" stroke-width="2"/>
+<text x="150" y="66" font-size="16" font-weight="bold" text-anchor="middle">時間の世界</text>
+<text x="150" y="90" font-size="15" text-anchor="middle">微分・積分を含む</text>
+<text x="150" y="112" font-size="15" text-anchor="middle">微分方程式</text>
+<rect x="450" y="40" width="240" height="86" rx="8" fill="#f4f8fc" stroke="#175ca0" stroke-width="2"/>
+<text x="570" y="66" font-size="16" font-weight="bold" text-anchor="middle">sの世界</text>
+<text x="570" y="90" font-size="15" text-anchor="middle">掛け算・割り算だけの</text>
+<text x="570" y="112" font-size="15" text-anchor="middle">代数方程式</text>
+<rect x="450" y="190" width="240" height="86" rx="8" fill="#f4f8fc" stroke="#175ca0" stroke-width="2"/>
+<text x="570" y="216" font-size="16" font-weight="bold" text-anchor="middle">sの世界の答え</text>
+<text x="570" y="240" font-size="15" text-anchor="middle">部分分数に分けて</text>
+<text x="570" y="262" font-size="15" text-anchor="middle">変換表で読む</text>
+<rect x="30" y="190" width="240" height="86" rx="8" fill="#f4f8fc" stroke="#175ca0" stroke-width="2"/>
+<text x="150" y="216" font-size="16" font-weight="bold" text-anchor="middle">時間の世界の答え</text>
+<text x="150" y="240" font-size="15" text-anchor="middle">電流・電圧の</text>
+<text x="150" y="262" font-size="15" text-anchor="middle">時間変化</text>
+<line x1="280.0" y1="83.0" x2="430.0" y2="83.0" stroke="#d9480f" stroke-width="3"/>
+<polygon points="440.0,83.0 430.0,87.5 430.0,78.5" fill="#d9480f"/>
+<text x="360" y="72" font-size="15" text-anchor="middle" fill="#d9480f">ラプラス変換</text>
+<line x1="570.0" y1="136.0" x2="570.0" y2="172.0" stroke="#d9480f" stroke-width="3"/>
+<polygon points="570.0,182.0 565.5,172.0 574.5,172.0" fill="#d9480f"/>
+<text x="584" y="164" font-size="15" fill="#d9480f">式変形で解く</text>
+<line x1="440.0" y1="233.0" x2="290.0" y2="233.0" stroke="#d9480f" stroke-width="3"/>
+<polygon points="280.0,233.0 290.0,228.5 290.0,237.5" fill="#d9480f"/>
+<text x="360" y="222" font-size="15" text-anchor="middle" fill="#d9480f">逆ラプラス変換</text>
+<line x1="150" y1="136" x2="150" y2="182" stroke="#9aa5b1" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="164" y="164" font-size="14" fill="#555">直接解くのは大変</text>
+</svg>
