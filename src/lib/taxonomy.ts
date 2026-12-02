@@ -266,6 +266,11 @@ export const articleCategories = {
     label: '公式・まとめ',
     description: '公式の整理・覚え方・導出への案内をまとめた記事。',
   },
+  glossary: {
+    label: '用語解説',
+    description:
+      '電位と電圧、コンデンサ、中性点など、覚えているだけになりがちな用語を、イメージとやさしい言葉で解説する記事。',
+  },
 } as const;
 
 /**
@@ -293,6 +298,7 @@ export const articleTags = {
   'calculation-tips': { label: '計算テクニック' },
   'study-methods': { label: '学習方法' },
   'ai-study': { label: 'AI活用' },
+  'electrical-basics': { label: '電気の基礎' },
 } as const;
 
 export type ArticleCategory = keyof typeof articleCategories;

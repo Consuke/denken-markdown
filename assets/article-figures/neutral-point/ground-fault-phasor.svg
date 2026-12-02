@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="340" viewBox="0 0 700 340" font-family="'Noto Sans CJK JP', 'Hiragino Kaku Gothic ProN', sans-serif" font-size="16" fill="#222222">
+<rect width="700" height="340" fill="#ffffff"/>
+<text x="190.0" y="34.0" font-size="16" text-anchor="middle" fill="#222222" font-weight="bold">通常時（中性点＝大地の電位）</text>
+<polygon points="190.0,90.0 276.6,240.0 103.4,240.0" fill="none" stroke="#adb5bd" stroke-width="1.5"/>
+<line x1="190.0" y1="190.0" x2="190.0" y2="101.0" stroke="#175ca0" stroke-width="2.5"/>
+<polygon points="190.0,90.0 194.9,101.0 185.1,101.0" fill="#175ca0"/>
+<line x1="190.0" y1="190.0" x2="267.1" y2="234.5" stroke="#175ca0" stroke-width="2.5"/>
+<polygon points="276.6,240.0 264.6,238.8 269.6,230.2" fill="#175ca0"/>
+<line x1="190.0" y1="190.0" x2="112.9" y2="234.5" stroke="#175ca0" stroke-width="2.5"/>
+<polygon points="103.4,240.0 110.4,230.2 115.4,238.8" fill="#175ca0"/>
+<text x="190.0" y="78.0" font-size="17" text-anchor="middle" fill="#222222" font-weight="bold">a</text>
+<text x="292.2" y="255.0" font-size="17" text-anchor="middle" fill="#222222" font-weight="bold">b</text>
+<text x="87.8" y="255.0" font-size="17" text-anchor="middle" fill="#222222" font-weight="bold">c</text>
+<circle cx="190" cy="190" r="5" fill="#d9480f"/>
+<text x="198.0" y="212.0" font-size="14" fill="#d9480f">N</text>
+<text x="172.0" y="186.0" font-size="13" text-anchor="end" fill="#2b8a3e">大地</text>
+<text x="190.0" y="320.0" font-size="15" text-anchor="middle" fill="#222222">各相の対地電圧は <tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">E</tspan></text>
+<text x="520.0" y="34.0" font-size="16" text-anchor="middle" fill="#222222" font-weight="bold">非接地で a相が地絡すると</text>
+<polygon points="520.0,90.0 606.6,240.0 433.4,240.0" fill="none" stroke="#adb5bd" stroke-width="1.5"/>
+<line x1="520.0" y1="90.0" x2="601.1" y2="230.5" stroke="#175ca0" stroke-width="2.5"/>
+<polygon points="606.6,240.0 596.8,232.9 605.4,228.0" fill="#175ca0"/>
+<line x1="520.0" y1="90.0" x2="438.9" y2="230.5" stroke="#175ca0" stroke-width="2.5"/>
+<polygon points="433.4,240.0 434.6,228.0 443.2,232.9" fill="#175ca0"/>
+<text x="520.0" y="78.0" font-size="17" text-anchor="middle" fill="#222222" font-weight="bold">a</text>
+<text x="622.2" y="255.0" font-size="17" text-anchor="middle" fill="#222222" font-weight="bold">b</text>
+<text x="417.8" y="255.0" font-size="17" text-anchor="middle" fill="#222222" font-weight="bold">c</text>
+<circle cx="520" cy="190" r="5" fill="#d9480f"/>
+<text x="528.0" y="212.0" font-size="14" fill="#d9480f">N</text>
+<circle cx="520.0" cy="90.0" r="7" fill="none" stroke="#2b8a3e" stroke-width="2"/>
+<text x="506.0" y="92.0" font-size="13" text-anchor="end" fill="#2b8a3e">大地の電位がa相と同じに</text>
+<text x="520.0" y="320.0" font-size="15" text-anchor="middle" fill="#d9480f" font-weight="bold">b相・c相の対地電圧が √3 <tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">E</tspan> に上がる</text>
+</svg>

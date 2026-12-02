@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="360" viewBox="0 0 680 360" font-family="'Noto Sans CJK JP', 'Hiragino Kaku Gothic ProN', sans-serif" font-size="16" fill="#222222">
+<rect width="680" height="360" fill="#ffffff"/>
+<text x="40.0" y="34.0" font-size="16" fill="#222222" font-weight="bold">地面を基準（0 V）にすると</text>
+<rect x="40" y="300" width="270" height="22" fill="#e9dcc9"/>
+<text x="48.0" y="317.0" font-size="14" fill="#222222">地面</text>
+<line x1="80.0" y1="300.0" x2="88.0" y2="300.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<line x1="80.0" y1="278.0" x2="88.0" y2="278.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<line x1="80.0" y1="256.0" x2="88.0" y2="256.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<line x1="80.0" y1="234.0" x2="88.0" y2="234.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<line x1="80.0" y1="212.0" x2="88.0" y2="212.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<line x1="80.0" y1="190.0" x2="88.0" y2="190.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<line x1="80.0" y1="168.0" x2="88.0" y2="168.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<line x1="80.0" y1="146.0" x2="88.0" y2="146.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<line x1="80.0" y1="124.0" x2="88.0" y2="124.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<line x1="80.0" y1="102.0" x2="88.0" y2="102.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<line x1="80.0" y1="80.0" x2="88.0" y2="80.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<line x1="84.0" y1="300.0" x2="84.0" y2="70.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<line x1="70.0" y1="300.0" x2="300.0" y2="300.0" stroke="#d9480f" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="302.0" y="294.0" font-size="14" text-anchor="end" fill="#d9480f">0 V</text>
+<circle cx="150" cy="80" r="7" fill="#175ca0"/>
+<text x="164.0" y="85.0" font-size="15" fill="#222222">A点 電位 10 V</text>
+<circle cx="150" cy="212" r="7" fill="#175ca0"/>
+<text x="164.0" y="217.0" font-size="15" fill="#222222">B点 電位 4 V</text>
+<line x1="130.0" y1="146.0" x2="130.0" y2="97.0" stroke="#2b8a3e" stroke-width="2"/>
+<polygon points="130.0,88.0 134.1,97.0 126.0,97.0" fill="#2b8a3e"/>
+<line x1="130.0" y1="146.0" x2="130.0" y2="195.0" stroke="#2b8a3e" stroke-width="2"/>
+<polygon points="130.0,204.0 126.0,195.0 134.1,195.0" fill="#2b8a3e"/>
+<text x="124.0" y="151.0" font-size="15" text-anchor="end" fill="#2b8a3e" font-weight="bold">電圧 6 V</text>
+<text x="370.0" y="34.0" font-size="16" fill="#222222" font-weight="bold">B点を基準（0 V）にすると</text>
+<rect x="370" y="300" width="270" height="22" fill="#e9dcc9"/>
+<text x="378.0" y="317.0" font-size="14" fill="#222222">地面</text>
+<line x1="410.0" y1="300.0" x2="418.0" y2="300.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<line x1="410.0" y1="278.0" x2="418.0" y2="278.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<line x1="410.0" y1="256.0" x2="418.0" y2="256.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<line x1="410.0" y1="234.0" x2="418.0" y2="234.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<line x1="410.0" y1="212.0" x2="418.0" y2="212.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<line x1="410.0" y1="190.0" x2="418.0" y2="190.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<line x1="410.0" y1="168.0" x2="418.0" y2="168.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<line x1="410.0" y1="146.0" x2="418.0" y2="146.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<line x1="410.0" y1="124.0" x2="418.0" y2="124.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<line x1="410.0" y1="102.0" x2="418.0" y2="102.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<line x1="410.0" y1="80.0" x2="418.0" y2="80.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<line x1="414.0" y1="300.0" x2="414.0" y2="70.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<line x1="400.0" y1="212.0" x2="630.0" y2="212.0" stroke="#d9480f" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="632.0" y="206.0" font-size="14" text-anchor="end" fill="#d9480f">0 V</text>
+<circle cx="480" cy="80" r="7" fill="#175ca0"/>
+<text x="494.0" y="85.0" font-size="15" fill="#222222">A点 電位 6 V</text>
+<circle cx="480" cy="212" r="7" fill="#175ca0"/>
+<text x="494.0" y="234.0" font-size="15" fill="#222222">B点 電位 0 V</text>
+<line x1="460.0" y1="146.0" x2="460.0" y2="97.0" stroke="#2b8a3e" stroke-width="2"/>
+<polygon points="460.0,88.0 464.1,97.0 455.9,97.0" fill="#2b8a3e"/>
+<line x1="460.0" y1="146.0" x2="460.0" y2="195.0" stroke="#2b8a3e" stroke-width="2"/>
+<polygon points="460.0,204.0 455.9,195.0 464.1,195.0" fill="#2b8a3e"/>
+<text x="454.0" y="151.0" font-size="15" text-anchor="end" fill="#2b8a3e" font-weight="bold">電圧 6 V</text>
+<text x="40.0" y="350.0" font-size="15" fill="#222222">基準（0 V）をどこに置くかで電位の数字は変わるが、2点の差＝電圧は変わらない</text>
+</svg>

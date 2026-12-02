@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="300" viewBox="0 0 700 300" font-family="'Noto Sans CJK JP', 'Hiragino Kaku Gothic ProN', sans-serif" font-size="16" fill="#222222">
+<rect width="700" height="300" fill="#ffffff"/>
+<circle cx="60" cy="90" r="5" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<circle cx="60" cy="220" r="5" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="48.0" y="161.0" font-size="17" text-anchor="end" fill="#222222"><tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">V</tspan><tspan font-size="0.7em" dy="0.25em">s</tspan><tspan dy="-0.25em">​</tspan></text>
+<text x="48.0" y="183.0" font-size="13" text-anchor="end" fill="#222222">送電端</text>
+<line x1="65.0" y1="90.0" x2="230.0" y2="90.0" stroke="#222222" stroke-width="2"/>
+<line x1="65.0" y1="220.0" x2="620.0" y2="220.0" stroke="#222222" stroke-width="2"/>
+<rect x="230" y="70" width="140" height="40" rx="4" fill="#f4f8fc" stroke="#175ca0" stroke-width="2"/>
+<text x="300.0" y="96.0" font-size="17" text-anchor="middle" fill="#222222">j<tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">X</tspan></text>
+<text x="300.0" y="60.0" font-size="13" text-anchor="middle" fill="#222222">電線のリアクタンス（コイルの性質）</text>
+<line x1="370.0" y1="90.0" x2="620.0" y2="90.0" stroke="#222222" stroke-width="2"/>
+<line x1="470.0" y1="90.0" x2="470.0" y2="147.0" stroke="#222222" stroke-width="2"/>
+<line x1="446.0" y1="147.0" x2="494.0" y2="147.0" stroke="#222222" stroke-width="4"/>
+<line x1="446.0" y1="161.0" x2="494.0" y2="161.0" stroke="#222222" stroke-width="4"/>
+<line x1="470.0" y1="161.0" x2="470.0" y2="220.0" stroke="#222222" stroke-width="2"/>
+<text x="436.0" y="166.0" font-size="13" text-anchor="end" fill="#222222">電線と大地の間の静電容量 <tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">C</tspan></text>
+<text x="436.0" y="186.0" font-size="13" text-anchor="end" fill="#222222">（コンデンサの性質）</text>
+<circle cx="620" cy="90" r="5" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<circle cx="620" cy="220" r="5" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="632.0" y="161.0" font-size="17" fill="#222222"><tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">V</tspan><tspan font-size="0.7em" dy="0.25em">r</tspan><tspan dy="-0.25em">​</tspan></text>
+<text x="632.0" y="183.0" font-size="13" fill="#222222">受電端</text>
+<text x="560.0" y="78.0" font-size="13" text-anchor="middle" fill="#555">負荷ほぼ0</text>
+<line x1="390.0" y1="106.0" x2="441.0" y2="106.0" stroke="#d9480f" stroke-width="2.5"/>
+<polygon points="450.0,106.0 441.0,110.0 441.0,102.0" fill="#d9480f"/>
+<line x1="484.0" y1="112.0" x2="484.0" y2="130.0" stroke="#d9480f" stroke-width="2.5"/>
+<polygon points="484.0,138.0 480.4,130.0 487.6,130.0" fill="#d9480f"/>
+<text x="446.0" y="134.0" font-size="14" text-anchor="end" fill="#d9480f" font-weight="bold">充電電流 <tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">I</tspan><tspan font-size="0.7em" dy="0.25em">C</tspan><tspan dy="-0.25em">​</tspan>（進み）</text>
+<text x="40.0" y="282.0" font-size="15" fill="#222222">負荷がほとんどないと、線路を流れる電流は充電電流（進み電流）だけになる</text>
+</svg>

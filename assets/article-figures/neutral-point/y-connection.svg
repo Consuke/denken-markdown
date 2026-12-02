@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="380" viewBox="0 0 680 380" font-family="'Noto Sans CJK JP', 'Hiragino Kaku Gothic ProN', sans-serif" font-size="16" fill="#222222">
+<rect width="680" height="380" fill="#ffffff"/>
+<path d="M230.0,200.0 L230.0,190.0 L236.0,180.0 L224.0,170.0 L236.0,160.0 L224.0,150.0 L236.0,140.0 L224.0,130.0 L236.0,120.0 L224.0,110.0 L236.0,100.0 L230.0,90.0 L230.0,80.0" fill="none" stroke="#175ca0" stroke-width="2.5"/>
+<circle cx="230.0" cy="80.0" r="5" fill="#222222"/>
+<path d="M230.0,200.0 L221.3,205.0 L209.7,204.8 L207.0,220.2 L192.4,214.8 L189.7,230.2 L175.0,224.8 L172.4,240.2 L157.7,234.8 L155.1,250.2 L140.4,244.8 L134.7,255.0 L126.1,260.0" fill="none" stroke="#175ca0" stroke-width="2.5"/>
+<circle cx="126.1" cy="260.0" r="5" fill="#222222"/>
+<path d="M230.0,200.0 L238.7,205.0 L244.3,215.2 L259.0,209.8 L261.6,225.2 L276.3,219.8 L279.0,235.2 L293.6,229.8 L296.3,245.2 L310.9,239.8 L313.6,255.2 L325.3,255.0 L333.9,260.0" fill="none" stroke="#175ca0" stroke-width="2.5"/>
+<circle cx="333.9" cy="260.0" r="5" fill="#222222"/>
+<text x="240.0" y="84.0" font-size="16" fill="#222222" font-weight="bold">a相</text>
+<text x="114.1" y="284.0" font-size="16" text-anchor="end" fill="#222222" font-weight="bold">b相</text>
+<text x="345.9" y="284.0" font-size="16" fill="#222222" font-weight="bold">c相</text>
+<circle cx="230" cy="200" r="7" fill="#d9480f"/>
+<line x1="238.0" y1="200.0" x2="280.0" y2="200.0" stroke="#d9480f" stroke-width="1.5"/>
+<text x="286.0" y="206.0" font-size="16" fill="#d9480f" font-weight="bold">中性点 N</text>
+<text x="286.0" y="226.0" font-size="13" fill="#d9480f">（3つの巻線の共通の点）</text>
+<line x1="230.0" y1="200.0" x2="230.0" y2="330.0" stroke="#2b8a3e" stroke-width="2.5" stroke-dasharray="7 4"/>
+<line x1="230.0" y1="330.0" x2="230.0" y2="340.0" stroke="#2b8a3e" stroke-width="2"/>
+<line x1="216.0" y1="340.0" x2="244.0" y2="340.0" stroke="#2b8a3e" stroke-width="2"/>
+<line x1="221.0" y1="345.0" x2="239.0" y2="345.0" stroke="#2b8a3e" stroke-width="2"/>
+<line x1="226.0" y1="350.0" x2="234.0" y2="350.0" stroke="#2b8a3e" stroke-width="2"/>
+<text x="244.0" y="320.0" font-size="15" fill="#2b8a3e" font-weight="bold">接地＝中性点を大地につなぐこと</text>
+<line x1="246.0" y1="141.0" x2="246.0" y2="183.0" stroke="#555" stroke-width="1.2"/>
+<polygon points="246.0,190.0 242.8,183.0 249.2,183.0" fill="#555"/>
+<line x1="246.0" y1="141.0" x2="246.0" y2="99.0" stroke="#555" stroke-width="1.2"/>
+<polygon points="246.0,92.0 249.2,99.0 242.8,99.0" fill="#555"/>
+<text x="256.0" y="140.0" font-size="14" fill="#222222">相電圧 <tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">E</tspan></text>
+<line x1="178.0" y1="171.0" x2="220.7" y2="92.2" stroke="#555" stroke-width="1.2"/>
+<polygon points="224.0,86.0 223.4,93.7 217.9,90.7" fill="#555"/>
+<line x1="178.0" y1="171.0" x2="135.4" y2="249.8" stroke="#555" stroke-width="1.2"/>
+<polygon points="132.1,256.0 132.6,248.3 138.2,251.3" fill="#555"/>
+<text x="40.0" y="150.0" font-size="14" fill="#222222">線間電圧 <tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">V</tspan>＝√3 <tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">E</tspan></text>
+<text x="420.0" y="120.0" font-size="15" fill="#222222" font-weight="bold">平衡しているとき</text>
+<text x="420.0" y="146.0" font-size="14" fill="#222222">・中性点の電位は 0（大地と同じ）</text>
+<text x="420.0" y="170.0" font-size="14" fill="#222222">・3相の電流の合計は 0</text>
+<text x="420.0" y="194.0" font-size="14" fill="#222222">　→ 中性点には電流が流れない</text>
+</svg>

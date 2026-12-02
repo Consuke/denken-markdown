@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="330" viewBox="0 0 700 330" font-family="'Noto Sans CJK JP', 'Hiragino Kaku Gothic ProN', sans-serif" font-size="16" fill="#222222">
+<rect width="700" height="330" fill="#ffffff"/>
+<text x="30.0" y="34.0" font-size="16" fill="#222222" font-weight="bold">基準</text>
+<rect x="30" y="104" width="120" height="6" fill="#868e96"/>
+<rect x="30" y="190" width="120" height="6" fill="#868e96"/>
+<text x="45.0" y="95.0" font-size="16" text-anchor="middle" fill="#c92a2a" font-weight="bold">+</text>
+<text x="45.0" y="217.0" font-size="16" text-anchor="middle" fill="#175ca0" font-weight="bold">−</text>
+<text x="75.0" y="95.0" font-size="16" text-anchor="middle" fill="#c92a2a" font-weight="bold">+</text>
+<text x="75.0" y="217.0" font-size="16" text-anchor="middle" fill="#175ca0" font-weight="bold">−</text>
+<text x="105.0" y="95.0" font-size="16" text-anchor="middle" fill="#c92a2a" font-weight="bold">+</text>
+<text x="105.0" y="217.0" font-size="16" text-anchor="middle" fill="#175ca0" font-weight="bold">−</text>
+<text x="135.0" y="95.0" font-size="16" text-anchor="middle" fill="#c92a2a" font-weight="bold">+</text>
+<text x="135.0" y="217.0" font-size="16" text-anchor="middle" fill="#175ca0" font-weight="bold">−</text>
+<line x1="166.0" y1="150.0" x2="166.0" y2="117.0" stroke="#555" stroke-width="1.5"/>
+<polygon points="166.0,110.0 169.2,117.0 162.8,117.0" fill="#555"/>
+<line x1="166.0" y1="150.0" x2="166.0" y2="183.0" stroke="#555" stroke-width="1.5"/>
+<polygon points="166.0,190.0 162.8,183.0 169.2,183.0" fill="#555"/>
+<text x="174.0" y="155.0" font-size="15" fill="#222222"><tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">d</tspan></text>
+<text x="90.0" y="66.0" font-size="14" text-anchor="middle" fill="#222222">面積 <tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">S</tspan></text>
+<text x="250.0" y="34.0" font-size="16" fill="#222222" font-weight="bold">面積 S を2倍</text>
+<rect x="250" y="104" width="180" height="6" fill="#868e96"/>
+<rect x="250" y="190" width="180" height="6" fill="#868e96"/>
+<text x="261.2" y="95.0" font-size="16" text-anchor="middle" fill="#c92a2a" font-weight="bold">+</text>
+<text x="261.2" y="217.0" font-size="16" text-anchor="middle" fill="#175ca0" font-weight="bold">−</text>
+<text x="283.8" y="95.0" font-size="16" text-anchor="middle" fill="#c92a2a" font-weight="bold">+</text>
+<text x="283.8" y="217.0" font-size="16" text-anchor="middle" fill="#175ca0" font-weight="bold">−</text>
+<text x="306.2" y="95.0" font-size="16" text-anchor="middle" fill="#c92a2a" font-weight="bold">+</text>
+<text x="306.2" y="217.0" font-size="16" text-anchor="middle" fill="#175ca0" font-weight="bold">−</text>
+<text x="328.8" y="95.0" font-size="16" text-anchor="middle" fill="#c92a2a" font-weight="bold">+</text>
+<text x="328.8" y="217.0" font-size="16" text-anchor="middle" fill="#175ca0" font-weight="bold">−</text>
+<text x="351.2" y="95.0" font-size="16" text-anchor="middle" fill="#c92a2a" font-weight="bold">+</text>
+<text x="351.2" y="217.0" font-size="16" text-anchor="middle" fill="#175ca0" font-weight="bold">−</text>
+<text x="373.8" y="95.0" font-size="16" text-anchor="middle" fill="#c92a2a" font-weight="bold">+</text>
+<text x="373.8" y="217.0" font-size="16" text-anchor="middle" fill="#175ca0" font-weight="bold">−</text>
+<text x="396.2" y="95.0" font-size="16" text-anchor="middle" fill="#c92a2a" font-weight="bold">+</text>
+<text x="396.2" y="217.0" font-size="16" text-anchor="middle" fill="#175ca0" font-weight="bold">−</text>
+<text x="418.8" y="95.0" font-size="16" text-anchor="middle" fill="#c92a2a" font-weight="bold">+</text>
+<text x="418.8" y="217.0" font-size="16" text-anchor="middle" fill="#175ca0" font-weight="bold">−</text>
+<line x1="446.0" y1="150.0" x2="446.0" y2="117.0" stroke="#555" stroke-width="1.5"/>
+<polygon points="446.0,110.0 449.1,117.0 442.9,117.0" fill="#555"/>
+<line x1="446.0" y1="150.0" x2="446.0" y2="183.0" stroke="#555" stroke-width="1.5"/>
+<polygon points="446.0,190.0 442.9,183.0 449.1,183.0" fill="#555"/>
+<text x="454.0" y="155.0" font-size="15" fill="#222222"><tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">d</tspan></text>
+<text x="340.0" y="66.0" font-size="14" text-anchor="middle" fill="#222222">面積 <tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">S</tspan></text>
+<text x="500.0" y="34.0" font-size="16" fill="#222222" font-weight="bold">間隔 d を半分</text>
+<rect x="500" y="104" width="120" height="6" fill="#868e96"/>
+<rect x="500" y="150" width="120" height="6" fill="#868e96"/>
+<text x="507.5" y="95.0" font-size="16" text-anchor="middle" fill="#c92a2a" font-weight="bold">+</text>
+<text x="507.5" y="177.0" font-size="16" text-anchor="middle" fill="#175ca0" font-weight="bold">−</text>
+<text x="522.5" y="95.0" font-size="16" text-anchor="middle" fill="#c92a2a" font-weight="bold">+</text>
+<text x="522.5" y="177.0" font-size="16" text-anchor="middle" fill="#175ca0" font-weight="bold">−</text>
+<text x="537.5" y="95.0" font-size="16" text-anchor="middle" fill="#c92a2a" font-weight="bold">+</text>
+<text x="537.5" y="177.0" font-size="16" text-anchor="middle" fill="#175ca0" font-weight="bold">−</text>
+<text x="552.5" y="95.0" font-size="16" text-anchor="middle" fill="#c92a2a" font-weight="bold">+</text>
+<text x="552.5" y="177.0" font-size="16" text-anchor="middle" fill="#175ca0" font-weight="bold">−</text>
+<text x="567.5" y="95.0" font-size="16" text-anchor="middle" fill="#c92a2a" font-weight="bold">+</text>
+<text x="567.5" y="177.0" font-size="16" text-anchor="middle" fill="#175ca0" font-weight="bold">−</text>
+<text x="582.5" y="95.0" font-size="16" text-anchor="middle" fill="#c92a2a" font-weight="bold">+</text>
+<text x="582.5" y="177.0" font-size="16" text-anchor="middle" fill="#175ca0" font-weight="bold">−</text>
+<text x="597.5" y="95.0" font-size="16" text-anchor="middle" fill="#c92a2a" font-weight="bold">+</text>
+<text x="597.5" y="177.0" font-size="16" text-anchor="middle" fill="#175ca0" font-weight="bold">−</text>
+<text x="612.5" y="95.0" font-size="16" text-anchor="middle" fill="#c92a2a" font-weight="bold">+</text>
+<text x="612.5" y="177.0" font-size="16" text-anchor="middle" fill="#175ca0" font-weight="bold">−</text>
+<line x1="636.0" y1="130.0" x2="636.0" y2="117.0" stroke="#555" stroke-width="1.5"/>
+<polygon points="636.0,110.0 639.1,117.0 632.9,117.0" fill="#555"/>
+<line x1="636.0" y1="130.0" x2="636.0" y2="143.0" stroke="#555" stroke-width="1.5"/>
+<polygon points="636.0,150.0 632.9,143.0 639.1,143.0" fill="#555"/>
+<text x="644.0" y="135.0" font-size="15" fill="#222222"><tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">d</tspan></text>
+<text x="560.0" y="66.0" font-size="14" text-anchor="middle" fill="#222222">面積 <tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">S</tspan></text>
+<text x="30.0" y="250.0" font-size="15" fill="#222222">同じ電圧 <tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">V</tspan> をかけたときにたまる電荷（＋と−の数）</text>
+<text x="30.0" y="274.0" font-size="15" fill="#2b8a3e">面積が広い → 電荷を置ける場所が増える</text>
+<text x="30.0" y="298.0" font-size="15" fill="#2b8a3e">間隔が狭い → ＋と−が強く引き合い、たくさん引き寄せておける</text>
+<text x="30.0" y="322.0" font-size="15" fill="#222222" font-weight="bold">だから静電容量 <tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">C</tspan> ＝ ε<tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">S</tspan>/<tspan font-family="'Liberation Serif', 'Times New Roman', serif" font-style="italic">d</tspan>：面積に比例し、間隔に反比例する</text>
+</svg>
