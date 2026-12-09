@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="425" viewBox="0 0 700 425" font-family="'Noto Sans CJK JP', 'Hiragino Kaku Gothic ProN', sans-serif" font-size="16" fill="#222222">
+<rect width="700" height="425" fill="#ffffff"/>
+<text x="205.0" y="30.0" font-size="16" fill="#222222" text-anchor="middle" font-weight="bold">ピークがずれる</text>
+<line x1="80.0" y1="290.0" x2="330.0" y2="290.0" stroke="#e9ecef" stroke-width="1"/>
+<text x="72.0" y="295.0" font-size="13" fill="#868e96" text-anchor="end">0</text>
+<line x1="80.0" y1="235.0" x2="330.0" y2="235.0" stroke="#e9ecef" stroke-width="1"/>
+<text x="72.0" y="240.0" font-size="13" fill="#868e96" text-anchor="end">200</text>
+<line x1="80.0" y1="180.0" x2="330.0" y2="180.0" stroke="#e9ecef" stroke-width="1"/>
+<text x="72.0" y="185.0" font-size="13" fill="#868e96" text-anchor="end">400</text>
+<line x1="80.0" y1="125.0" x2="330.0" y2="125.0" stroke="#e9ecef" stroke-width="1"/>
+<text x="72.0" y="130.0" font-size="13" fill="#868e96" text-anchor="end">600</text>
+<line x1="80.0" y1="70.0" x2="330.0" y2="70.0" stroke="#e9ecef" stroke-width="1"/>
+<text x="72.0" y="75.0" font-size="13" fill="#868e96" text-anchor="end">800</text>
+<text x="80.0" y="310.0" font-size="13" fill="#868e96" text-anchor="middle">0</text>
+<text x="142.5" y="310.0" font-size="13" fill="#868e96" text-anchor="middle">6</text>
+<text x="205.0" y="310.0" font-size="13" fill="#868e96" text-anchor="middle">12</text>
+<text x="267.5" y="310.0" font-size="13" fill="#868e96" text-anchor="middle">18</text>
+<text x="330.0" y="310.0" font-size="13" fill="#868e96" text-anchor="middle">24</text>
+<line x1="80.0" y1="290.0" x2="330.0" y2="290.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="80.0" y1="70.0" x2="80.0" y2="290.0" stroke="#222222" stroke-width="1.5"/>
+<text x="330.0" y="330.0" font-size="13" fill="#868e96" text-anchor="end">時刻 [時]</text>
+<text x="72.0" y="58.0" font-size="13" fill="#868e96" text-anchor="start">電力 [kW]</text>
+<polygon points="80.0,262.5 163.3,262.5 163.3,180.0 267.5,180.0 267.5,262.5 330.0,262.5 330.0,290.0 80.0,290.0" fill="#175ca0" fill-opacity="0.35" stroke="none"/>
+<polygon points="80.0,235.0 163.3,235.0 163.3,152.5 205.0,152.5 205.0,125.0 267.5,125.0 267.5,180.0 330.0,180.0 330.0,262.5 267.5,262.5 267.5,180.0 163.3,180.0 163.3,262.5 80.0,262.5" fill="#d9480f" fill-opacity="0.35" stroke="none"/>
+<polyline points="80.0,235.0 163.3,235.0 163.3,152.5 205.0,152.5 205.0,125.0 267.5,125.0 267.5,180.0 330.0,180.0" fill="none" stroke="#222222" stroke-width="2.5"/>
+<text x="215.4" y="248.8" font-size="15" fill="#175ca0" text-anchor="middle" font-weight="bold">A</text>
+<line x1="80.0" y1="125.0" x2="330.0" y2="125.0" stroke="#c92a2a" stroke-width="2" stroke-dasharray="3 4"/>
+<text x="330.0" y="117.0" font-size="13" fill="#c92a2a" text-anchor="end" font-weight="bold">合計の最大 600 kW</text>
+<text x="50.0" y="345.0" font-size="14" fill="#222222" text-anchor="start">各最大の和 400＋300＝700</text>
+<text x="50.0" y="370.0" font-size="16" fill="#c92a2a" text-anchor="start" font-weight="bold">不等率 ＝ 700÷600 ≒ 1.17</text>
+<text x="298.8" y="221.2" font-size="15" fill="#d9480f" text-anchor="middle" font-weight="bold">B</text>
+<text x="545.0" y="30.0" font-size="16" fill="#222222" text-anchor="middle" font-weight="bold">ピークが重なる</text>
+<line x1="420.0" y1="290.0" x2="670.0" y2="290.0" stroke="#e9ecef" stroke-width="1"/>
+<text x="412.0" y="295.0" font-size="13" fill="#868e96" text-anchor="end">0</text>
+<line x1="420.0" y1="235.0" x2="670.0" y2="235.0" stroke="#e9ecef" stroke-width="1"/>
+<text x="412.0" y="240.0" font-size="13" fill="#868e96" text-anchor="end">200</text>
+<line x1="420.0" y1="180.0" x2="670.0" y2="180.0" stroke="#e9ecef" stroke-width="1"/>
+<text x="412.0" y="185.0" font-size="13" fill="#868e96" text-anchor="end">400</text>
+<line x1="420.0" y1="125.0" x2="670.0" y2="125.0" stroke="#e9ecef" stroke-width="1"/>
+<text x="412.0" y="130.0" font-size="13" fill="#868e96" text-anchor="end">600</text>
+<line x1="420.0" y1="70.0" x2="670.0" y2="70.0" stroke="#e9ecef" stroke-width="1"/>
+<text x="412.0" y="75.0" font-size="13" fill="#868e96" text-anchor="end">800</text>
+<text x="420.0" y="310.0" font-size="13" fill="#868e96" text-anchor="middle">0</text>
+<text x="482.5" y="310.0" font-size="13" fill="#868e96" text-anchor="middle">6</text>
+<text x="545.0" y="310.0" font-size="13" fill="#868e96" text-anchor="middle">12</text>
+<text x="607.5" y="310.0" font-size="13" fill="#868e96" text-anchor="middle">18</text>
+<text x="670.0" y="310.0" font-size="13" fill="#868e96" text-anchor="middle">24</text>
+<line x1="420.0" y1="290.0" x2="670.0" y2="290.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="420.0" y1="70.0" x2="420.0" y2="290.0" stroke="#222222" stroke-width="1.5"/>
+<text x="670.0" y="330.0" font-size="13" fill="#868e96" text-anchor="end">時刻 [時]</text>
+<polygon points="420.0,262.5 503.3,262.5 503.3,180.0 607.5,180.0 607.5,262.5 670.0,262.5 670.0,290.0 420.0,290.0" fill="#175ca0" fill-opacity="0.35" stroke="none"/>
+<polygon points="420.0,235.0 503.3,235.0 503.3,152.5 545.0,152.5 545.0,97.5 607.5,97.5 607.5,207.5 670.0,207.5 670.0,262.5 607.5,262.5 607.5,180.0 503.3,180.0 503.3,262.5 420.0,262.5" fill="#d9480f" fill-opacity="0.35" stroke="none"/>
+<polyline points="420.0,235.0 503.3,235.0 503.3,152.5 545.0,152.5 545.0,97.5 607.5,97.5 607.5,207.5 670.0,207.5" fill="none" stroke="#222222" stroke-width="2.5"/>
+<text x="555.4" y="248.8" font-size="15" fill="#175ca0" text-anchor="middle" font-weight="bold">A</text>
+<line x1="420.0" y1="97.5" x2="670.0" y2="97.5" stroke="#c92a2a" stroke-width="2" stroke-dasharray="3 4"/>
+<text x="670.0" y="89.5" font-size="13" fill="#c92a2a" text-anchor="end" font-weight="bold">合計の最大 700 kW</text>
+<text x="390.0" y="345.0" font-size="14" fill="#222222" text-anchor="start">各最大の和 400＋300＝700</text>
+<text x="390.0" y="370.0" font-size="16" fill="#c92a2a" text-anchor="start" font-weight="bold">不等率 ＝ 700÷700 ＝ 1</text>
+<text x="576.2" y="138.8" font-size="15" fill="#d9480f" text-anchor="middle" font-weight="bold">B</text>
+<text x="350.0" y="410.0" font-size="13" fill="#868e96" text-anchor="middle">A（最大400 kW）の上に B（最大300 kW）を積み上げた合計の負荷曲線</text>
+</svg>

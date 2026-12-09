@@ -299,6 +299,7 @@ export const articleTags = {
   'study-methods': { label: '学習方法' },
   'ai-study': { label: 'AI活用' },
   'electrical-basics': { label: '電気の基礎' },
+  'load-characteristics': { label: '負荷特性' },
 } as const;
 
 export type ArticleCategory = keyof typeof articleCategories;
