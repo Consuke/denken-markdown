@@ -11,7 +11,10 @@ import {
   rehypeAssertMath,
 } from './src/lib/math';
 import { siteOrigin } from './src/lib/site';
-import { thinTagRoutes } from './src/lib/content-files';
+import {
+  thinTagRoutes,
+  unexplainedQuestionRoutes,
+} from './src/lib/content-files';
 
 const preview = process.env.LOCAL_SAMPLE_PREVIEW === '1';
 const env = loadEnv(
@@ -22,11 +25,13 @@ const env = loadEnv(
 if (preview && process.env.CF_PAGES === '1')
   throw new Error('サンプルプレビュービルドはCloudflare Pagesに配置できません');
 
-// 記事の少ないタグページはnoindexにするため、サイトマップにも載せない。
+// 記事の少ないタグページと、独自解説がまだ無い問題ページはnoindexにするため、
+// サイトマップにも載せない。
 const excludedFromSitemap = new Set([
   '/404.html',
   '/404/',
   ...(preview ? [] : await thinTagRoutes()),
+  ...(preview ? [] : await unexplainedQuestionRoutes()),
 ]);
 
 export default defineConfig({

@@ -46,6 +46,12 @@ npm run preview
 
 本番用の`dist/`には **`reviewStatus: published`かつ`sample: false`** の問題だけを生成します。詳細・一覧・年度導線・関連問題・サイトマップに同じ条件を適用します。非公開Markdown原本やコピーペイロードは配信しません。
 
+### 独自解説の無い問題はnoindex
+
+本番では、**`## 独自解説`がある問題ページだけ**を検索エンジンに登録します。問題文と公式解答の転記だけのページは`noindex, follow`にし、サイトマップから外し、広告も出しません（ページ自体は公開したまま）。転記だけのページが多いと、AdSenseで「有用性の低いコンテンツ」と判定されるためです。判定は`src/lib/question-indexing.ts`にあり、`validate:output`がnoindex・サイトマップ・広告の対応を確認します。
+
+独自解説は、Claude Codeのプロジェクトスキル`explain-question`（`.claude/skills/explain-question/SKILL.md`）の手順で追加します。`npm run explain:todo`で、未解説の問題を優先順（解説記事とつながる問題、公式解答がある問題、新しい年度の順）に一覧できます。
+
 ビルドは、原本検証 → 出力先の初期化 → Astro静的生成 → 生成物検証の順です。取り下げた問題の古いHTMLが残ることも防ぎます。`astro build`を直接実行すると検証・初期化を通らないため、npm scriptを使ってください。
 
 サンプルを静的HTMLで確認する場合：

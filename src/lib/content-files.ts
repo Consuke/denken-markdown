@@ -9,6 +9,8 @@ import {
   validateArticleSet,
   type ArticleSource,
 } from './article-model';
+import { hasOriginalExplanation, questionRoute } from './question-indexing';
+import { isPublicQuestion } from './visibility';
 import {
   questionId,
   validateQuestionSet,
@@ -90,4 +92,14 @@ export async function thinTagRoutes(): Promise<string[]> {
   return articleTagGroups(articles)
     .filter((group) => !group.indexable)
     .map((group) => `/articles/tag/${group.slug}/`);
+}
+
+/** 本番で独自解説がまだ無く、noindexにする問題ページのパス（サイトマップから除外する）。 */
+export async function unexplainedQuestionRoutes(): Promise<string[]> {
+  return (await readQuestionSources())
+    .filter(
+      (entry) =>
+        isPublicQuestion(entry.data) && !hasOriginalExplanation(entry.body),
+    )
+    .map((entry) => questionRoute(entry.id));
 }

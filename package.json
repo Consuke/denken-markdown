@@ -18,6 +18,7 @@
     "validate:math": "tsx scripts/validate-math.ts",
     "validate:links": "tsx scripts/validate-links.ts",
     "validate:output": "tsx scripts/validate-output.ts",
+    "explain:todo": "tsx scripts/explain-todo.ts",
     "test": "vitest run",
     "test:e2e": "npm run build:preview && cross-env PLAYWRIGHT_BROWSERS_PATH=0 playwright test",
     "browsers:install": "cross-env PLAYWRIGHT_BROWSERS_PATH=0 playwright install chromium webkit",

@@ -2,7 +2,7 @@ import { access } from 'node:fs/promises';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { readQuestionSources } from '../../src/lib/content-files';
-import { extractSections, parseMarkdown } from '../../src/lib/markdown-export';
+import { extractSections } from '../../src/lib/markdown-export';
 import { questionDiagramFiles } from '../../src/lib/question-diagrams';
 import { isPublicQuestion } from '../../src/lib/visibility';
 
@@ -27,14 +27,21 @@ describe('2026年度PDFの取り込み', () => {
       ).toEqual(Array.from({ length: count }, (_, index) => index + 1));
     }
   });
-  it('問題文だけを収録し、小問を大問ファイル内に保持する', () => {
+  it('問題文を収録し（後から独自解説・関連知識を追記できる）、小問を大問ファイル内に保持する', () => {
     const parts = {
       'power-management': [3, 2, 4, 4, 2, 4],
       'machine-control': [5, 3, 5, 4],
     };
     for (const entry of entries) {
-      expect(Object.keys(extractSections(entry.body))).toEqual(['question']);
-      const headings = parseMarkdown(entry.body).children.filter(
+      const sections = extractSections(entry.body);
+      // 公式解答が未公表のため、転記部分は問題文だけ。独自解説・関連知識は追記してよい。
+      expect(
+        Object.keys(sections).filter(
+          (key) => key !== 'explanation' && key !== 'knowledge',
+        ),
+        entry.id,
+      ).toEqual(['question']);
+      const headings = sections.question.tree.children.filter(
         (node) => node.type === 'heading' && node.depth === 3,
       );
       expect(headings).toHaveLength(

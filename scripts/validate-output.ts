@@ -13,6 +13,10 @@ import {
   isPublicArticle,
 } from '../src/lib/article-model';
 import { isPublicQuestion } from '../src/lib/visibility';
+import {
+  hasOriginalExplanation,
+  questionRoute,
+} from '../src/lib/question-indexing';
 import { extractSections, parseMarkdown } from '../src/lib/markdown-export';
 import {
   articleImageFiles,
@@ -70,6 +74,12 @@ const actualDiagrams = files
       file.startsWith(articleImagePrefix.slice(1)),
   )
   .sort();
+// 独自解説がまだ無い問題ページはnoindex・サイトマップ対象外・広告なし。
+const unexplainedQuestionRoutes = new Set(
+  visible
+    .filter((entry) => !preview && !hasOriginalExplanation(entry.body))
+    .map((entry) => questionRoute(entry.id)),
+);
 const tagGroups = articleTagGroups(visibleArticles);
 // 記事の少ないタグページはnoindex・サイトマップ対象外（プレビューは全ページnoindex）。
 const thinTagRoutes = new Set(
@@ -138,13 +148,22 @@ for (const filename of htmlFiles) {
       `${route}: プレビューにnoindexがありません`,
     );
   if (!preview && origin !== 'https://example.com' && route !== '/404.html') {
+    const robots = $('meta[name="robots"]').attr('content') ?? '';
+    const thin = thinTagRoutes.has(route);
+    const unexplained = unexplainedQuestionRoutes.has(route);
     expect(
-      Boolean($('meta[name="robots"]').attr('content')?.includes('noindex')) ===
-        thinTagRoutes.has(route),
-      thinTagRoutes.has(route)
+      robots.includes('noindex') === (thin || unexplained),
+      thin
         ? `${route}: 記事の少ないタグページにnoindexがありません`
-        : `${route}: 本番URLでnoindexになっています`,
+        : unexplained
+          ? `${route}: 独自解説の無い問題ページにnoindexがありません`
+          : `${route}: 本番URLでnoindexになっています`,
     );
+    if (thin || unexplained)
+      expect(
+        robots === 'noindex, follow',
+        `${route}: noindexのページはリンクをたどれる（follow）必要があります`,
+      );
   }
   if (route === '/404.html')
     expect(
@@ -376,7 +395,12 @@ if (preview) {
     });
   }
   const expectedRoutes = routes
-    .filter((route) => route !== '/404.html' && !thinTagRoutes.has(route))
+    .filter(
+      (route) =>
+        route !== '/404.html' &&
+        !thinTagRoutes.has(route) &&
+        !unexplainedQuestionRoutes.has(route),
+    )
     .sort();
   expect(
     sitemapRoutes.length === new Set(sitemapRoutes).size,
@@ -395,5 +419,5 @@ expect(
   'Markdown原本またはSSR Workerが出力されています',
 );
 console.log(
-  `出力検証OK: ${htmlFiles.length} HTML・問題${visible.length}件・記事${visibleArticles.length}件・内部リンク${await validateLinks(directory)}参照（${preview ? 'プレビュー' : '本番'}）`,
+  `出力検証OK: ${htmlFiles.length} HTML・問題${visible.length}件（独自解説${visible.filter((entry) => hasOriginalExplanation(entry.body)).length}件）・記事${visibleArticles.length}件・内部リンク${await validateLinks(directory)}参照（${preview ? 'プレビュー' : '本番'}）`,
 );
