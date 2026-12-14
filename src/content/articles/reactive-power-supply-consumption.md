@@ -4,6 +4,8 @@ description: "「遅れ無効電力を供給」「進み無効電力を消費」
 category: 電気理論
 tags: [無効電力, 調相設備, 電圧調整, 交流回路, 電気機器]
 relatedQuestions:
+  - 2025-primary-power-q03
+  - 2025-primary-machine-q06
   - 2020-secondary-power-management-q06
   - 2019-secondary-power-management-q05
   - 2022-secondary-power-management-q03

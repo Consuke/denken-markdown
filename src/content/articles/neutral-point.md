@@ -4,6 +4,7 @@ description: "中性点は、Y結線の3つの巻線をまとめた共通の点�
 category: 用語解説
 tags: [電気の基礎, 三相交流]
 relatedQuestions:
+  - 2025-primary-power-q07
   - 2018-secondary-power-management-q06
   - 2023-secondary-power-management-q05
   - 2017-secondary-power-management-q05

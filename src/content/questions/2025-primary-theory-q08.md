@@ -10,7 +10,7 @@ sourceUrl: "https://www.shiken.or.jp/chief/upload/20250831_ch_second_q01.pdf#pag
 answerSourceUrl: "https://www.shiken.or.jp/chief/upload/20250831_ch_second_a01.pdf"
 sourceNote: "試験センター公開の問題PDF 18〜19ページ（冊子15〜16ページ）と公式解答PDFから転記。解答は公式解答の記号に，対応する解答群の語句を付記。タイトルは整理用に付記し，改行・全半角・数式表記をMarkdown/LaTeXに整形。空欄は［(1)］の形で表記。図は原本から切り出し。表紙・答案用紙記入上の注意・配点の見出しは省略。"
 publishedAt: "2026-11-28"
-updatedAt: "2026-11-28"
+updatedAt: "2026-12-14"
 reviewStatus: published
 sample: false
 description: "2025年度の電験二種一次試験、理論の問8。エミッタ接地増幅回路のバイアスと電圧増幅度に関する穴埋め問題と公式解答。"
@@ -55,3 +55,71 @@ description: "2025年度の電験二種一次試験、理論の問8。エミッ�
 - (3)：(ハ) $V_{\mathrm{CC}}-R_{\mathrm{C}}I_{\mathrm{C}}$
 - (4)：(ヨ) $-\dfrac{h_{\mathrm{fe}}R_{\mathrm{C}}}{h_{\mathrm{ie}}}$
 - (5)：(カ) 反転増幅回路
+
+## 独自解説
+
+### この問題のポイント
+
+トランジスタ回路は「直流（バイアス）」と「交流（信号）」を分けて考えます。直流ではコンデンサは開放、交流ではコンデンサと直流電源は短絡とみなします。交流等価回路では $h_{\mathrm{fe}}i_{\mathrm{b}}$ の電流源が $R_{\mathrm{C}}$ に電流を流し、その電圧降下が出力になります。
+
+### 解き方
+
+**(1) ベース電位**
+
+$I_{\mathrm{B}}$ を無視すると、$V_{\mathrm{B}}$ は $R_1$ と $R_2$ で $V_{\mathrm{CC}}$ を分圧した値です。ベースと接地の間にあるのは $R_2$ なので
+
+$$
+V_{\mathrm{B}}=\frac{R_2}{R_1+R_2}V_{\mathrm{CC}}
+$$
+
+答えは (イ) です。
+
+**(2) エミッタ電流**
+
+エミッタ電位はベース電位より $V_{\mathrm{BE}}$ だけ低く、$V_{\mathrm{E}}=V_{\mathrm{B}}-V_{\mathrm{BE}}$ です。これが $R_{\mathrm{E}}$ にかかるので
+
+$$
+I_{\mathrm{E}}=\frac{V_{\mathrm{B}}-V_{\mathrm{BE}}}{R_{\mathrm{E}}}
+$$
+
+答えは (ワ) です。
+
+**(3) コレクタ電位**
+
+$V_{\mathrm{CC}}$ から $R_{\mathrm{C}}$ の電圧降下を引いて
+
+$$
+V_{\mathrm{C}}=V_{\mathrm{CC}}-R_{\mathrm{C}}I_{\mathrm{C}}
+$$
+
+答えは (ハ) です。
+
+**(4) 電圧増幅度**
+
+図2で、入力側は $v_{\mathrm{in}}=h_{\mathrm{ie}}i_{\mathrm{b}}$ です（$R_1$，$R_2$ は $v_{\mathrm{in}}$ に並列なので、ベース電流の大きさには関係しません）。出力側では電流源 $h_{\mathrm{fe}}i_{\mathrm{b}}$ が $R_{\mathrm{C}}$ を下から上へ流れる向きになるので、
+
+$$
+v_{\mathrm{out}}=-h_{\mathrm{fe}}i_{\mathrm{b}}R_{\mathrm{C}}
+$$
+
+したがって
+
+$$
+\frac{v_{\mathrm{out}}}{v_{\mathrm{in}}}=\frac{-h_{\mathrm{fe}}i_{\mathrm{b}}R_{\mathrm{C}}}{h_{\mathrm{ie}}i_{\mathrm{b}}}=-\frac{h_{\mathrm{fe}}R_{\mathrm{C}}}{h_{\mathrm{ie}}}
+$$
+
+答えは (ヨ) です。
+
+**(5) 回路の性質**
+
+増幅度が負なので、出力は入力と逆位相です。答えは (カ) 反転増幅回路です。直感的には、ベース電圧が上がるとコレクタ電流が増え、$R_{\mathrm{C}}$ の電圧降下が増えてコレクタ電位が**下がる**、と考えると分かります。
+
+### 間違えやすいところ
+
+- (2) で $R_{\mathrm{E}}+R_{\mathrm{C}}$ で割ってしまう。エミッタ電流を決めるのは $R_{\mathrm{E}}$ にかかる電圧だけです。
+- (4) で符号を落として (ニ) を選ぶ。コレクタ電流が増えるとコレクタ電位は下がるので、マイナスが付きます。
+- $C_{\mathrm{E}}$ があるので交流ではエミッタが接地されたのと同じになり、$R_{\mathrm{E}}$ は増幅度に出てきません。$C_{\mathrm{E}}$ が無い回路では増幅度が小さくなります。(リ) はエミッタフォロワ（コレクタ接地）の形です。
+
+## 関連知識
+
+- [覚えるべき公式は意外と少ない](/articles/few-formulas-to-memorize/)

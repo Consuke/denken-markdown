@@ -10,7 +10,7 @@ sourceUrl: "https://www.shiken.or.jp/chief/upload/20250831_ch_second_q01.pdf#pag
 answerSourceUrl: "https://www.shiken.or.jp/chief/upload/20250831_ch_second_a01.pdf"
 sourceNote: "試験センター公開の問題PDF 8〜9ページ（冊子5〜6ページ）と公式解答PDFから転記。解答は公式解答の記号に，対応する解答群の語句を付記。タイトルは整理用に付記し，改行・全半角・数式表記をMarkdown/LaTeXに整形。空欄は［(1)］の形で表記。図は原本から切り出し。表紙・答案用紙記入上の注意・配点の見出しは省略。"
 publishedAt: "2026-11-28"
-updatedAt: "2026-11-28"
+updatedAt: "2026-12-14"
 reviewStatus: published
 sample: false
 description: "2025年度の電験二種一次試験、理論の問3。負荷抵抗の電力が最大となる条件と並列コンデンサに関する穴埋め問題と公式解答。"
@@ -55,3 +55,70 @@ $\dot V_{\mathrm{L}}$ は $R$ を変化させても常に電流に比例する�
 - (3)：(ハ) $\mathrm{P_3}$
 - (4)：(ヌ) $R=\omega L$
 - (5)：(リ) $1-\omega^2LC$
+
+## 独自解説
+
+### この問題のポイント
+
+前半は「電力を三角形の面積に置き換える」図形の問題です。$R\dot I$ と $\mathrm{j}\omega L\dot I$ が直交するので頂点 P は $\dot E$ を直径とする円周上を動き、面積が最大になるのは高さが半径に等しくなる点です。後半はコンデンサを含めた部分を**テブナンの定理**で書き直すと、図3の形がそのまま出てきます。
+
+### 解き方
+
+**(1)(2) 三角形の面積**
+
+直角三角形 $\mathrm{OP_2P}$ は、頂点 O の角が $\phi$、頂点 P が直角なので、頂点 $\mathrm{P_2}$ の角（$\dot V_{\mathrm{L}}$ と $\dot E$ のなす角）は $\dfrac{\pi}{2}-\phi$ です。答えは (ヨ) です。
+
+2辺とその間の角から三角形の面積を求めると
+
+$$
+S=\frac{1}{2}EV_{\mathrm{L}}\sin\left(\frac{\pi}{2}-\phi\right)=\frac{1}{2}EV_{\mathrm{L}}\cos\phi=\frac{1}{2}kEI\cos\phi
+$$
+
+となり、(2) は (ト) です。電力 $P=EI\cos\phi$ は面積 $S$ に比例します。
+
+**(3)(4) 電力が最大になる条件**
+
+底辺 $\mathrm{OP_2}=E$ は一定なので、面積が最大になるのは底辺からの高さが最大のとき、つまり P が円の一番下の点 $\mathrm{P_3}$ に来たときです。答えは (ハ) です。
+
+$\mathrm{P_3}$ では三角形が直角二等辺三角形になるので、$RI=\omega LI$、すなわち
+
+$$
+R=\omega L
+$$
+
+が条件で、答えは (ヌ) です。これは「負荷抵抗を線路のリアクタンスに等しくすると電力が最大」という整合条件にもなっています。
+
+**(5) コンデンサを接続したときの等価回路**
+
+負荷 $R$ から電源側を見て、テブナンの定理で書き直します。$R$ を外したときの端子電圧は、$L$ と $C$ の分圧です。
+
+$$
+\dot E_{\mathrm{th}}=\frac{\dfrac{1}{\mathrm{j}\omega C}}{\mathrm{j}\omega L+\dfrac{1}{\mathrm{j}\omega C}}\dot E=\frac{\dot E}{1-\omega^2LC}
+$$
+
+電源を短絡して見たインピーダンスは $L$ と $C$ の並列です。
+
+$$
+\dot Z_{\mathrm{th}}=\frac{\mathrm{j}\omega L\cdot\dfrac{1}{\mathrm{j}\omega C}}{\mathrm{j}\omega L+\dfrac{1}{\mathrm{j}\omega C}}=\mathrm{j}\frac{\omega L}{1-\omega^2LC}
+$$
+
+どちらも分母が $1-\omega^2LC$ なので、(X) は (リ) です。
+
+確認として電力を計算すると
+
+$$
+P=R\cdot\frac{\left(\dfrac{E}{1-\omega^2LC}\right)^2}{R^2+\left(\dfrac{\omega L}{1-\omega^2LC}\right)^2}=\frac{RE^2}{R^2(1-\omega^2LC)^2+\omega^2L^2}
+$$
+
+で、問題文の式と一致します。$0<1-\omega^2LC<1$ なので分母が小さくなり、電力は増えます。
+
+### 間違えやすいところ
+
+- (2) で $\cos\left(\dfrac{\pi}{2}-\phi\right)$ を選ぶと、次の等号 $=\dfrac{1}{2}EV_{\mathrm{L}}\cos\phi$ が成り立ちません。等号の右側から逆算して確かめましょう。
+- (3) の $\mathrm{P_1}$ も高さは最大ですが、$\mathrm{j}\omega L\dot I$ が $R\dot I$ より $\dfrac{\pi}{2}$ 進むという向きと合わず、図2のベクトル図の下半分の点だけが実際に取りうる位置です。
+- (5) で $L$ と $C$ の並列インピーダンスを計算するとき、$\mathrm{j}\times\dfrac{1}{\mathrm{j}}=1$、$\mathrm{j}\omega L+\dfrac{1}{\mathrm{j}\omega C}=\dfrac{1-\omega^2LC}{\mathrm{j}\omega C}$ の符号を落とさないこと。
+
+## 関連知識
+
+- [三角関数と複素数を一気に理解！交流回路で j を使う理由](/articles/complex-numbers-ac-circuits/)
+- [図を描くのを癖にしよう](/articles/draw-diagrams/)

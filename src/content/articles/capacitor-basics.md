@@ -4,6 +4,7 @@ description: "コンデンサは、2枚の金属板の間に電気を通さな�
 category: 用語解説
 tags: [電気の基礎, 交流回路, インピーダンス]
 relatedQuestions:
+  - 2025-primary-theory-q01
   - 2021-primary-theory-q01
   - 2024-primary-theory-q01
   - 2025-primary-theory-q06
