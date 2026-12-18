@@ -1,13 +1,22 @@
 ---
 import CopyButton from './CopyButton.astro';
+interface Props {
+  /** 「公式標準解答」（二次）または「公式解答」（一次） */
+  label: string;
+}
+const { label } = Astro.props;
 ---
 
-<details class="answer-disclosure" id="answer">
+<details class="card answer-disclosure" id="answer">
   <summary>
-    <h2>
-      解答<span class="when-closed">を表示</span>
-      <span class="when-open">を閉じる</span>
-    </h2>
+    <span class="answer-summary-text">
+      <h2>{label}</h2>
+      <span class="answer-hint">まず自分で解いてから確認しましょう。</span>
+    </span>
+    <span class="answer-toggle" aria-hidden="true">
+      <span class="when-closed">解答を表示する</span>
+      <span class="when-open">解答を閉じる</span>
+    </span>
   </summary>
   <div class="answer-body">
     <CopyButton section="answer" label="解答のMarkdownをコピー" />

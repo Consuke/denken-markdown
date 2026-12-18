@@ -7,6 +7,8 @@ type Groupable = { data: Pick<QuestionData, 'year' | 'subject'> };
 
 export interface QuestionGroup<T extends Groupable> {
   key: GroupKey;
+  /** 年度（例: `2016`）または科目のslug */
+  value: string;
   /** ページ内リンク用のID（例: `year-2016`、`power-management`、`year-2016-power-management`）。 */
   id: string;
   label: string;
@@ -54,10 +56,18 @@ export function groupQuestions<T extends Groupable>(
       const id = (parentId ? `${parentId}-` : '') + groupId(key, value);
       return {
         key,
+        value,
         id,
         label: groupLabel(key, value),
         questions: entries,
         children: groupQuestions(entries, rest, id),
       };
     });
+}
+
+/** 年度の和暦表記（例: 2023 → 令和5年度、2019 → 令和元年度）。 */
+export function japaneseEra(year: number): string {
+  const [era, offset] = year >= 2019 ? ['令和', 2018] : ['平成', 1988];
+  const number = year - offset;
+  return `${era}${number === 1 ? '元' : number}年度`;
 }

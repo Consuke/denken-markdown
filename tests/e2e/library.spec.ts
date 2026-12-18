@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { readQuestionSources } from '../../src/lib/content-files';
 import { extractSections } from '../../src/lib/markdown-export';
+import { normalizeSearchText } from '../../src/lib/search-text';
+import { subjects, topics } from '../../src/lib/taxonomy';
 
 const entries = await readQuestionSources();
 const sample = entries.find((entry) => entry.id === 'sample-transformers')!;
@@ -56,7 +58,7 @@ test('分類・年度・詳細・関連問題を辿れる', async ({ page }) => 
   await page.goto('/');
   await page
     .getByRole('navigation', { name: '問題の分類から探す' })
-    .getByRole('link', { name: '電力・管理', exact: true })
+    .getByRole('link', { name: /^二次 電力・管理/ })
     .click();
   await expect(page).toHaveURL(/\/subjects\/power-management\/$/);
   await expect(page.locator('.question-entry')).toHaveCount(
@@ -244,7 +246,7 @@ test('問題一覧を年度・科目で絞り込み、条件をURLに残せる',
   const filter = page.getByRole('form', { name: '問題の絞り込み' });
   await expect(page.locator('.question-entry:visible')).toHaveCount(all);
   await filter.getByLabel('年度').selectOption('2016');
-  await filter.getByLabel('科目').selectOption('power-management');
+  await filter.getByRole('button', { name: /^電力・管理/ }).click();
   await expect(page.locator('.question-entry:visible')).toHaveCount(match);
   await expect(page).toHaveURL(/\?year=2016&subject=power-management$/);
   await expect(filter.getByRole('status')).toHaveText(
@@ -252,7 +254,9 @@ test('問題一覧を年度・科目で絞り込み、条件をURLに残せる',
   );
   await expect(page.locator('#year-2025')).toBeHidden();
   await page.reload();
-  await expect(filter.getByLabel('科目')).toHaveValue('power-management');
+  await expect(
+    filter.getByRole('button', { name: /^電力・管理/ }),
+  ).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.question-entry:visible')).toHaveCount(match);
   await filter.getByRole('button', { name: '条件を解除' }).click();
   await expect(page.locator('.question-entry:visible')).toHaveCount(all);
@@ -273,28 +277,66 @@ test('JavaScript無効でも一覧は全件をグループ表示し、絞り込�
   await context.close();
 });
 
-test('ホームでAI解説向けのサイトであることを示す', async ({ page }) => {
+test('ホームでAI解説向けのサイトであることを示し、キーワードで問題を探せる', async ({
+  page,
+}) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    '過去問を、そのままAIに解説させる。',
+    /AI時代の、\s*電験二種攻略法。/,
   );
-  await expect(
-    page.getByRole('heading', { name: '使い方', exact: true }),
-  ).toBeVisible();
-  await expect(page.locator('.steps li')).toHaveCount(3);
-  const hero = page.locator('.hero');
-  await expect(
-    hero.getByRole('link', { name: '問題一覧を見る' }),
-  ).toBeVisible();
-  await expect(
-    hero.getByRole('link', { name: '解説記事を読む' }),
-  ).toHaveAttribute('href', '/articles/');
   const topicDetails = page.locator('.topic-details');
   await expect(topicDetails).not.toHaveAttribute('open', '');
-  const firstTopic = topicDetails.locator('a').first();
-  await expect(firstTopic).toBeHidden();
+  const hiddenTopic = topicDetails.locator('a').first();
+  await expect(hiddenTopic).toBeHidden();
   await topicDetails.locator('summary').click();
-  await expect(firstTopic).toBeVisible();
+  await expect(hiddenTopic).toBeVisible();
+  const search = page.getByRole('search', { name: '問題を検索' });
+  await search.getByRole('searchbox').fill('並行運転');
+  await search.getByRole('button', { name: '検索' }).click();
+  await expect(page).toHaveURL(/\/questions\/\?q=/);
+  const expected = entries.filter((entry) =>
+    normalizeSearchText(
+      [
+        entry.data.title,
+        entry.data.description ?? '',
+        subjects[entry.data.subject].label,
+        ...entry.data.topics.map((topic) => topics[topic].label),
+      ].join(' '),
+    ).includes('並行運転'),
+  ).length;
+  expect(expected).toBeGreaterThan(0);
+  await expect(page.locator('.question-entry:visible')).toHaveCount(expected);
+  await expect(
+    page.getByRole('form', { name: '問題の絞り込み' }).getByRole('searchbox'),
+  ).toHaveValue('並行運転');
+});
+
+test('一覧を試験・図あり・独自解説ありで絞り込める', async ({ page }) => {
+  const facts = entries.map((entry) => ({
+    entry,
+    sections: extractSections(entry.body),
+  }));
+  await page.goto('/questions/');
+  const filter = page.getByRole('form', { name: '問題の絞り込み' });
+  await filter.getByRole('button', { name: '二次試験' }).click();
+  await expect(page.locator('.question-entry:visible')).toHaveCount(
+    entries.filter((entry) => entry.data.examStage === 'secondary').length,
+  );
+  await expect(filter.getByRole('button', { name: /^理論/ })).toBeHidden();
+  await filter.getByLabel('独自解説あり').check();
+  await expect(page.locator('.question-entry:visible')).toHaveCount(
+    facts.filter(
+      ({ entry, sections }) =>
+        entry.data.examStage === 'secondary' && sections.explanation,
+    ).length,
+  );
+  await filter.getByRole('button', { name: '条件を解除' }).click();
+  await filter.getByLabel('図のある問題').check();
+  await expect(page.locator('.question-entry:visible')).toHaveCount(
+    facts.filter(({ sections }) => /!\[/.test(sections.question.markdown))
+      .length,
+  );
+  await expect(page).toHaveURL(/\?figure=1$/);
 });
 
 test('ChatGPT・ClaudeへのリンクにプロンプトをURLで渡し、全文もコピーできる', async ({
@@ -327,8 +369,18 @@ test('ChatGPT・ClaudeへのリンクにプロンプトをURLで渡し、全文�
     expect(url.origin).toBe(origin);
     expect(url.searchParams.get('q')).toBe(prompt);
   }
+  // 「公式解答もAIに渡す」を外すと、問題文だけのプロンプトになる。
+  await page.getByLabel('公式解答もAIに渡す').uncheck();
+  const questionOnly = new URL(
+    (await page
+      .getByRole('link', { name: 'Claudeで解説' })
+      .getAttribute('href'))!,
+  ).searchParams.get('q')!;
+  expect(questionOnly).toContain(sample.data.title);
+  expect(questionOnly).not.toContain('# 公式標準解答');
+  await page.getByLabel('公式解答もAIに渡す').check();
   await page.getByText('プロンプトの全文を見る').click();
-  await page.getByRole('button', { name: 'プロンプトをコピー' }).click();
+  await page.getByRole('button', { name: 'AI用プロンプトをコピー' }).click();
   await expect(page.getByRole('status')).toHaveText('コピーしました');
   await expect
     .poll(() =>
@@ -337,6 +389,27 @@ test('ChatGPT・ClaudeへのリンクにプロンプトをURLで渡し、全文�
       ),
     )
     .toBe(prompt);
+  await page
+    .getByRole('button', { name: '問題文と公式標準解答をコピー' })
+    .click();
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        (window as unknown as { copied: string[] }).copied.at(-1),
+      ),
+    )
+    .toBe(
+      [
+        '# 問題',
+        '',
+        sections.question.markdown.trim(),
+        '',
+        '# 公式標準解答',
+        '',
+        sections.answer!.markdown.trim(),
+        '',
+      ].join('\n'),
+    );
 });
 
 test('実際のClipboard APIへ書き込める', async ({

@@ -116,7 +116,7 @@ const formatDate = (date: string) => date.replaceAll('-', '/');
     {questions.length > 0 && (
       <section aria-labelledby="article-questions-title">
         <h2 id="article-questions-title">この知識を使う過去問</h2>
-        <QuestionList questions={questions} headingLevel={3} />
+        <QuestionList questions={questions} />
       </section>
     )}
     {next.length > 0 && (

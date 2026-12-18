@@ -1,50 +1,86 @@
 ---
 import type { Question } from '../lib/questions';
-import { examStages, subjects, topics } from '../lib/taxonomy';
+import { subjects, topics } from '../lib/taxonomy';
+import {
+  normalizeSearchText,
+  questionFacts,
+  questionNumberLabel,
+  questionShortRef,
+  shortTitle,
+} from '../lib/question-facts';
 interface Props {
   questions: Question[];
   emptyMessage?: string;
-  headingLevel?: 2 | 3 | 4;
+  /**
+   * grouped: 年度・科目の見出しの下に並べる（左は「問4」だけ）。
+   * standalone: 単独で並べる（左に「2026 二次 電力・管理 問4」）。
+   */
+  context?: 'grouped' | 'standalone';
 }
 const {
   questions,
   emptyMessage = '公開済みの問題はまだありません。',
-  headingLevel = 2,
+  context = 'standalone',
 } = Astro.props;
-const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
 ---
 
 {questions.length ? (
-  <ol class="question-list">
-    {questions.map((question) => (
-      <li
-        class="question-entry"
-        data-year={question.data.year}
-        data-subject={question.data.subject}
-      >
-        <p class="entry-meta">
-          <span>{question.data.year}年度</span>
-          <span>
-            {examStages[question.data.examStage].label}{' '}
-            {subjects[question.data.subject].label}
+  <ol class:list={['question-list', `question-list-${context}`]}>
+    {questions.map((question) => {
+      const { data } = question;
+      const facts = questionFacts(question);
+      const title = shortTitle(data.title);
+      return (
+        <li
+          class="question-entry"
+          data-year={data.year}
+          data-subject={data.subject}
+          data-stage={data.examStage}
+          data-topics={data.topics.join(' ')}
+          data-figure={facts.figures > 0 ? 'true' : 'false'}
+          data-explained={facts.hasExplanation ? 'true' : 'false'}
+          data-search={normalizeSearchText(
+            [
+              data.title,
+              data.description ?? '',
+              subjects[data.subject].label,
+              ...data.topics.map((topic) => topics[topic].label),
+            ].join(' '),
+          )}
+        >
+          <span class="entry-number">
+            {context === 'grouped'
+              ? questionNumberLabel(data)
+              : questionShortRef(data)}
           </span>
-          <span>
-            問{question.data.questionNumber}
-            {question.data.partNumber && ' (' + question.data.partNumber + ')'}
+          <a class="entry-title" href={'/questions/' + question.id + '/'}>
+            {title}
+          </a>
+          <span class="entry-topics">
+            {data.topics.map((topic) => (
+              <span class="topic-tag">{topics[topic].label}</span>
+            ))}
           </span>
-        </p>
-        <Heading>
-          <a href={'/questions/' + question.id + '/'}>{question.data.title}</a>
-        </Heading>
-        <ul class="topic-links">
-          {question.data.topics.map((topic) => (
-            <li>
-              <a href={'/topics/' + topic + '/'}>{topics[topic].label}</a>
-            </li>
-          ))}
-        </ul>
-      </li>
-    ))}
+          <span class="entry-badges">
+            {facts.figures > 0 && (
+              <span class="badge badge-figure" title="図のある問題">
+                図
+              </span>
+            )}
+            {facts.hasAnswer && (
+              <span class="badge badge-answer" title="公式解答あり">
+                解答
+              </span>
+            )}
+            {facts.hasExplanation && (
+              <span class="badge badge-explained" title="独自解説あり">
+                解説
+              </span>
+            )}
+          </span>
+        </li>
+      );
+    })}
   </ol>
 ) : (
   <p class="empty-state">{emptyMessage}</p>

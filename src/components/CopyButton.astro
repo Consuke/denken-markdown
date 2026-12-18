@@ -1,19 +1,64 @@
 ---
 interface Props {
-  section: 'question' | 'answer' | 'prompt' | 'article';
+  section: 'question' | 'answer' | 'questionWithAnswer' | 'prompt' | 'article';
+  /** ボタンの名前（読み上げ・テストで使う）。 */
   label: string;
+  /**
+   * 見た目。text: 名前をそのまま表示、icon: アイコンと「コピー」、
+   * row: 左に text、右に「コピー」を並べた行（サイドバー用）。
+   */
+  variant?: 'text' | 'icon' | 'row';
+  /** row のときに左に出す文言 */
+  text?: string;
 }
-const { section, label } = Astro.props;
+const { section, label, variant = 'text', text } = Astro.props;
 ---
 
-<button
-  type="button"
-  class="copy-button markdown-copy"
-  data-copy-key={section}
-  hidden
->
-  {label}
-</button>
+{variant === 'text' ? (
+  <button
+    type="button"
+    class="copy-button markdown-copy"
+    data-copy-key={section}
+    hidden
+  >
+    {label}
+  </button>
+) : variant === 'icon' ? (
+  <button
+    type="button"
+    class="copy-button copy-icon-button markdown-copy"
+    data-copy-key={section}
+    aria-label={label}
+    hidden
+  >
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      aria-hidden="true"
+    >
+      <rect x="9" y="9" width="11" height="11" rx="2" />
+      <path d="M5 15V5a2 2 0 0 1 2-2h8" />
+    </svg>
+    <span data-copy-state>コピー</span>
+  </button>
+) : (
+  <button
+    type="button"
+    class="copy-row markdown-copy"
+    data-copy-key={section}
+    aria-label={label}
+    hidden
+  >
+    <span>{text}</span>
+    <span class="copy-row-state" data-copy-state>
+      コピー
+    </span>
+  </button>
+)}
 
 <script>
   import { installCopyControls } from '../lib/copy';

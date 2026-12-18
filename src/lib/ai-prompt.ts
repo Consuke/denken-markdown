@@ -87,6 +87,8 @@ export interface AiLink {
   href: string;
   /** URLに公式解答まで含められたか（長すぎる場合は問題文のみ） */
   includesAnswer: boolean;
+  /** 公式解答を渡さないときのURL（画面の「公式解答もAIに渡す」を外したとき） */
+  questionOnlyHref: string;
 }
 
 /**
@@ -109,6 +111,7 @@ export function buildAiLinks(
       label,
       href: fits ? full : aiServiceUrl(id, short),
       includesAnswer: Boolean(input.answer) && fits,
+      questionOnlyHref: aiServiceUrl(id, short),
     };
   });
   return { prompt, links };

@@ -7,7 +7,14 @@ import QuestionFilter from './QuestionFilter.astro';
 import type { Question } from '../lib/questions';
 import ArticleList from './ArticleList.astro';
 import type { Article } from '../lib/articles';
-import { groupQuestions, type GroupKey } from '../lib/question-groups';
+import {
+  groupQuestions,
+  japaneseEra,
+  type GroupKey,
+  type QuestionGroup,
+} from '../lib/question-groups';
+import { examStages, subjects, type Subject } from '../lib/taxonomy';
+import { stageShortLabel } from '../lib/question-facts';
 interface Props {
   title: string;
   description: string;
@@ -33,20 +40,32 @@ const {
 } = Astro.props;
 const groups = groupQuestions(questions, groupBy.slice(0, 2));
 const jumpLabel = groupBy[0] === 'year' ? '年度へ移動' : '科目へ移動';
+const stageOf = (group: QuestionGroup<Question>) =>
+  group.key === 'subject' ? subjects[group.value as Subject].stage : undefined;
+const titleOf = (group: QuestionGroup<Question>) =>
+  group.key === 'subject'
+    ? subjects[group.value as Subject].label
+    : group.label;
+const jumpText = (group: QuestionGroup<Question>) =>
+  group.key === 'year' ? group.value : group.label;
 ---
 
 <BaseLayout title={title} description={description}>
-  <div class="reading-width">
+  <div class="index-page">
     <Breadcrumbs items={breadcrumbs} />
     <header class="page-heading">
       <h1>{title}</h1>
-      <span class="question-count">{questions.length}問</span>
+      <span class="question-count" data-filter-count>
+        {questions.length}問
+      </span>
     </header>
     <slot name="intro" />
-    <details class="browse-options">
-      <summary>科目・年度・分野を選ぶ</summary>
-      <BrowseFilters />
-    </details>
+    {!filter && (
+      <details class="browse-options">
+        <summary>科目・年度・分野を選ぶ</summary>
+        <BrowseFilters />
+      </details>
+    )}
     {articles.length > 0 && (
       <section class="index-articles" aria-labelledby="index-articles-title">
         <h2 id="index-articles-title">この分野の解説記事</h2>
@@ -63,46 +82,101 @@ const jumpLabel = groupBy[0] === 'year' ? '年度へ移動' : '科目へ移動';
         <ul>
           {groups.map((group) => (
             <li>
-              <a href={'#' + group.id}>{group.label}</a>
+              <a href={'#' + group.id} aria-label={group.label}>
+                {jumpText(group)}
+              </a>
             </li>
           ))}
         </ul>
       </nav>
     )}
     {groups.length === 0 ? (
-      <QuestionList questions={questions} />
+      <div class="card list-card">
+        <QuestionList questions={questions} />
+      </div>
     ) : (
-      groups.map((group) => (
-        <section
-          class="question-group"
-          id={group.id}
-          aria-labelledby={group.id + '-title'}
-          data-question-group
-        >
-          <h2 id={group.id + '-title'}>
-            {group.label}
-            <span class="group-count">{group.questions.length}問</span>
-          </h2>
-          {group.children.length === 0 ? (
-            <QuestionList questions={group.questions} headingLevel={3} />
-          ) : (
-            group.children.map((child) => (
+      groups.map((group) =>
+        group.children.length === 0 ? (
+          <section
+            class="card list-card question-group"
+            id={group.id}
+            aria-labelledby={group.id + '-title'}
+            data-question-group
+          >
+            <header class="list-card-header">
+              {stageOf(group) && (
+                <span
+                  class:list={['stage-badge', `stage-${stageOf(group)}`]}
+                  aria-hidden="true"
+                >
+                  {stageShortLabel(stageOf(group)!)}
+                </span>
+              )}
+              <h2 id={group.id + '-title'}>
+                {stageOf(group) && (
+                  <span class="visually-hidden">
+                    {examStages[stageOf(group)!].label}
+                  </span>
+                )}
+                {titleOf(group)}
+              </h2>
+              <span class="group-count">{group.questions.length}問</span>
+            </header>
+            <QuestionList questions={group.questions} context="grouped" />
+          </section>
+        ) : (
+          <section
+            class="question-group"
+            id={group.id}
+            aria-labelledby={group.id + '-title'}
+            data-question-group
+          >
+            <h2 class="group-heading" id={group.id + '-title'}>
+              {titleOf(group)}
+              {group.key === 'year' && (
+                <span class="group-era">
+                  {japaneseEra(Number(group.value))}
+                </span>
+              )}
+              <span class="group-count">{group.questions.length}問</span>
+            </h2>
+            {group.children.map((child) => (
               <section
-                class="question-subgroup"
+                class="card list-card question-subgroup"
                 id={child.id}
                 aria-labelledby={child.id + '-title'}
                 data-question-group
               >
-                <h3 id={child.id + '-title'}>
-                  {child.label}
+                <header class="list-card-header">
+                  {stageOf(child) && (
+                    <span
+                      class:list={['stage-badge', `stage-${stageOf(child)}`]}
+                      aria-hidden="true"
+                    >
+                      {stageShortLabel(stageOf(child)!)}
+                    </span>
+                  )}
+                  <h3 id={child.id + '-title'}>
+                    {stageOf(child) && (
+                      <span class="visually-hidden">
+                        {examStages[stageOf(child)!].label}
+                      </span>
+                    )}
+                    {titleOf(child)}
+                    {child.key === 'year' && (
+                      <span class="group-era">
+                        {japaneseEra(Number(child.value))}
+                      </span>
+                    )}
+                  </h3>
                   <span class="group-count">{child.questions.length}問</span>
-                </h3>
-                <QuestionList questions={child.questions} headingLevel={4} />
+                </header>
+                <QuestionList questions={child.questions} context="grouped" />
               </section>
-            ))
-          )}
-        </section>
-      ))
+            ))}
+          </section>
+        ),
+      )
     )}
     {filter && (
       <p class="empty-state filter-empty" hidden>

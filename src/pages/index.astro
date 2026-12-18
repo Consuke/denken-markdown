@@ -1,121 +1,268 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import BrowseFilters from '../components/BrowseFilters.astro';
 import { getVisibleQuestions } from '../lib/questions';
-import { extractSections } from '../lib/markdown-export';
-import ArticleList from '../components/ArticleList.astro';
-import { examStages, examStageSlugs } from '../lib/taxonomy';
 import { getVisibleArticles } from '../lib/articles';
+import {
+  articleCategories,
+  examStageSlugs,
+  examStages,
+  subjects,
+  subjectSlugs,
+  topics,
+  topicSlugs,
+} from '../lib/taxonomy';
+import { stageShortLabel } from '../lib/question-facts';
+
 const questions = await getVisibleQuestions();
 const articles = await getVisibleArticles();
 const real = questions.filter((question) => !question.data.sample);
 const years = real.map((question) => question.data.year);
 const stageLabel = examStageSlugs
   .filter((stage) => real.some((question) => question.data.examStage === stage))
-  .map((stage) => examStages[stage].label)
+  .map((stage) => examStages[stage].label.replace('試験', ''))
   .join('・');
-const answerYears = real
-  .filter((question) => extractSections(question.body ?? '').answer)
-  .map((question) => question.data.year);
 const range = (values: number[]) =>
   values.length === 0
     ? ''
     : Math.min(...values) === Math.max(...values)
       ? `${Math.min(...values)}年度`
       : `${Math.min(...values)}〜${Math.max(...values)}年度`;
+
+const subjectCards = subjectSlugs
+  .map((subject) => {
+    const entries = questions.filter(
+      (question) => question.data.subject === subject,
+    );
+    return {
+      subject,
+      count: entries.length,
+      since: Math.min(...entries.map((question) => question.data.year)),
+    };
+  })
+  .filter((card) => card.count > 0);
+const yearCards = [...new Set(questions.map((question) => question.data.year))]
+  .sort((a, b) => b - a)
+  .map((year) => ({
+    year,
+    count: questions.filter((question) => question.data.year === year).length,
+  }));
+// 掲載問題数の多い分野から並べる（同数ならtaxonomyの順）。
+const topicCounts = topicSlugs
+  .map((topic) => ({
+    topic,
+    count: questions.filter((question) => question.data.topics.includes(topic))
+      .length,
+  }))
+  .filter((entry) => entry.count > 0)
+  .sort((a, b) => b.count - a.count);
+const popularTopics = topicCounts.slice(0, 13);
+const otherTopics = topicCounts.slice(13);
 ---
 
-<BaseLayout title="AIで解説できる過去問集">
-  <div class="reading-width">
-    <section class="hero" aria-labelledby="hero-title">
-      {real.length > 0 && (
-        <p class="hero-eyebrow">
-          電験二種 {stageLabel}・{range(years)}・{real.length}問
-        </p>
-      )}
-      <h1 id="hero-title">過去問を、そのままAIに解説させる。</h1>
-      <p class="hero-lead">
-        問題文と公式解答をLaTeX形式で収録。ボタン一つで、ChatGPT・Claudeが解説します。
-      </p>
-      <p class="hero-actions">
-        <a class="button-primary" href="/questions/">
-          問題一覧を見る
-        </a>
-        {articles.length > 0 && (
-          <a class="button-primary" href="/articles/">
-            解説記事を読む
-          </a>
+<BaseLayout
+  title="AIで解説できる過去問集"
+  headerSearch={false}
+  bodyClass="home"
+  fullWidth
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="shell hero-inner">
+      <div class="hero-text">
+        {real.length > 0 && (
+          <p class="hero-eyebrow">
+            電験二種 {stageLabel}試験　{range(years)}　全{real.length}問
+          </p>
         )}
-      </p>
-    </section>
+        <h1 id="hero-title">
+          AI時代の、
+          <br />
+          電験二種攻略法。
+        </h1>
+        <p class="hero-catch">
+          その「なぜ？」、<span class="marker">すぐ聞ける。</span>
+        </p>
+        <p class="hero-lead">
+          過去問のボタンを押すだけで、問題文と公式解答をそのままChatGPTやClaudeに渡して、解き方を教えてもらえます。数式や図を書き写す必要はありません。
+        </p>
+        <form
+          class="hero-search"
+          action="/questions/"
+          method="get"
+          role="search"
+          aria-label="問題を検索"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <input
+            type="search"
+            name="q"
+            aria-label="キーワード"
+            placeholder="キーワードで問題を探す（例：変圧器の並行運転）"
+            enterkeyhint="search"
+          />
+          <button type="submit">検索</button>
+        </form>
+        <ul class="hero-checks">
+          <li>書き写し不要</li>
+          <li>公式解答つき</li>
+          <li>無料・登録不要</li>
+          <li>スマホで1問ずつ</li>
+        </ul>
+      </div>
+      <div class="hero-demo" aria-label="使い方のイメージ" role="img">
+        <div class="demo-card" aria-hidden="true">
+          <p class="demo-meta">
+            <span class="stage-badge stage-secondary">二次</span>
+            2023年度 電力・管理 問4
+          </p>
+          <p class="demo-question">
+            図1のように，こう長4 kmの三相高圧配電線の末端に300
+            kWの三相負荷，力率（進み）90
+            %の需要家が接続されている。…送電端電圧を求めよ。
+          </p>
+          <p class="demo-buttons">
+            <span>ChatGPTで解説</span>
+            <span class="demo-focus">Claudeで解説</span>
+          </p>
+        </div>
+        <svg
+          class="demo-arrow"
+          width="20"
+          height="22"
+          viewBox="0 0 20 22"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M10 2v16M4 12l6 6 6-6" />
+        </svg>
+        <div class="demo-card" aria-hidden="true">
+          <p class="demo-label">AIの解説（例）</p>
+          <p class="demo-answer">
+            まず負荷電流 I を求めます。進み力率なので sin θ
+            の符号に注意しましょう。
+          </p>
+          <p class="demo-formula">
+            I = P ／ (√3 V<sub>r</sub> cos θ) ≒ 29.2 A
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <section class="home-section" aria-labelledby="browse-title">
-      <h2 id="browse-title">問題を探す</h2>
-      {questions.some((question) => question.data.sample) && (
-        <p class="sample-notice">架空のサンプル問題を含みます。</p>
+  <div class="shell home-sections">
+    {questions.some((question) => question.data.sample) && (
+      <p class="sample-notice">架空のサンプル問題を含みます。</p>
+    )}
+    {questions.length === 0 && <p>公開済みの問題はまだありません。</p>}
+    <nav class="home-browse" aria-label="問題の分類から探す">
+      {subjectCards.length > 0 && (
+        <section aria-labelledby="subjects-title">
+          <h2 id="subjects-title">科目から探す</h2>
+          <ul class="subject-cards">
+            {subjectCards.map((card) => (
+              <li>
+                <a href={'/subjects/' + card.subject + '/'}>
+                  <span
+                    class:list={[
+                      'stage-badge',
+                      `stage-${subjects[card.subject].stage}`,
+                    ]}
+                  >
+                    {stageShortLabel(subjects[card.subject].stage)}
+                  </span>
+                  <strong>{subjects[card.subject].label}</strong>
+                  <span class="card-sub">
+                    {card.count}問・{card.since}〜
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
-      {questions.length === 0 && <p>公開済みの問題はまだありません。</p>}
-      <BrowseFilters headingLevel={3} collapseTopics />
-      <p class="all-questions">
-        <a href="/questions/">すべての問題を見る</a>
-      </p>
-    </section>
+      <div class="home-columns">
+        {yearCards.length > 0 && (
+          <section aria-labelledby="years-title">
+            <h2 id="years-title">年度から探す</h2>
+            <ul class="year-cards">
+              {yearCards.map((card) => (
+                <li>
+                  <a href={'/years/' + card.year + '/'}>
+                    <strong>{card.year}</strong>
+                    <span class="visually-hidden">年度</span>
+                    <span class="card-sub">{card.count}問</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {popularTopics.length > 0 && (
+          <section aria-labelledby="topics-title">
+            <h2 id="topics-title">よく出る分野</h2>
+            <ul class="topic-chips">
+              {popularTopics.map(({ topic }) => (
+                <li>
+                  <a href={'/topics/' + topic + '/'}>{topics[topic].label}</a>
+                </li>
+              ))}
+            </ul>
+            {otherTopics.length > 0 && (
+              <details class="topic-details">
+                <summary>{topicCounts.length}分野すべて</summary>
+                <ul class="topic-chips">
+                  {otherTopics.map(({ topic }) => (
+                    <li>
+                      <a href={'/topics/' + topic + '/'}>
+                        {topics[topic].label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+          </section>
+        )}
+      </div>
+    </nav>
 
     {articles.length > 0 && (
-      <section class="home-section" aria-labelledby="articles-title">
-        <h2 id="articles-title">新着の解説記事</h2>
-        <ArticleList articles={articles.slice(0, 3)} headingLevel={3} />
-        <p class="all-questions">
-          <a href="/articles/">すべての記事を見る</a>
-        </p>
+      <section aria-labelledby="articles-title">
+        <div class="section-title-row">
+          <h2 id="articles-title">新着の解説記事</h2>
+          <a href="/articles/">すべての記事 →</a>
+        </div>
+        <ul class="article-cards">
+          {articles.slice(0, 3).map((article) => (
+            <li>
+              <a href={'/articles/' + article.id + '/'}>
+                <span class="card-sub">
+                  <time datetime={article.data.publishedAt}>
+                    {article.data.publishedAt.replaceAll('-', '/')}
+                  </time>
+                  ・{articleCategories[article.data.category].label}
+                </span>
+                <strong>{article.data.title}</strong>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
     )}
-
-    <section class="home-section" aria-labelledby="steps-title">
-      <h2 id="steps-title">使い方</h2>
-      <ol class="steps">
-        <li>
-          <strong>問題を選ぶ</strong>
-          <span>科目・年度・分野から探せます。</span>
-        </li>
-        <li>
-          <strong>AIのボタンを押す</strong>
-          <span>
-            問題文と公式解答を入れた解説用プロンプトで、AIが開きます。
-          </span>
-        </li>
-        <li>
-          <strong>送信して解説を読む</strong>
-          <span>考え方・公式・計算過程を、AIが順を追って説明します。</span>
-        </li>
-      </ol>
-    </section>
-
-    <section class="home-section" aria-labelledby="features-title">
-      <h2 id="features-title">AIに渡しやすい理由</h2>
-      <ul class="features">
-        <li>
-          <strong>数式はLaTeXのまま</strong>
-          <span>
-            画面からのコピーでは崩れやすい数式も、原文のLaTeXでAIに渡せます。
-          </span>
-        </li>
-        <li>
-          <strong>公式解答つき</strong>
-          <span>
-            {`${range(answerYears)}は公式解答（二次試験は公式標準解答）を収録。AIは正解に沿って解説します。`}
-          </span>
-        </li>
-        <li>
-          <strong>図はURLで添付</strong>
-          <span>
-            問題の図は画像URLとして渡します。AIが画像を開けないときは、図を保存して添付してください。
-          </span>
-        </li>
-      </ul>
-      <p class="fine-print">
-        AIの解説は誤りを含むことがあります。公式解答と照らし合わせて確認してください。
-      </p>
-    </section>
+    <p class="fine-print">
+      AIの解説は誤りを含むことがあります。公式解答と照らし合わせて確認してください。
+    </p>
   </div>
 </BaseLayout>

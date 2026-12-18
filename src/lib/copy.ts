@@ -27,6 +27,21 @@ export function installCopyControls(): void {
         button.disabled = false;
       }
       if (current === attempt && live) live.textContent = message;
+      // ボタン内の表示（例:「コピー」→「✓ コピーしました」）も一時的に切り替える。
+      const state = button.querySelector<HTMLElement>('[data-copy-state]');
+      if (state) {
+        state.dataset.idle ??= state.textContent ?? '';
+        state.textContent =
+          message === 'コピーしました' ? '✓ コピーしました' : '失敗しました';
+        button.dataset.copied = String(message === 'コピーしました');
+        window.clearTimeout(Number(state.dataset.timer));
+        state.dataset.timer = String(
+          window.setTimeout(() => {
+            state.textContent = state.dataset.idle ?? '';
+            delete button.dataset.copied;
+          }, 2000),
+        );
+      }
     });
   }
 }
