@@ -1,0 +1,52 @@
+---
+import type { Question } from '../lib/questions';
+interface Props {
+  question: Question;
+}
+const { data } = Astro.props.question;
+---
+
+<details class="side-card source-details">
+  <summary>出典・更新情報</summary>
+  <dl class="source-meta">
+    <div>
+      <dt>出典</dt>
+      <dd>
+        {data.sample ? (
+          data.sourceName
+        ) : (
+          <a href={data.sourceUrl} target="_blank" rel="noopener noreferrer">
+            {data.sourceName}
+          </a>
+        )}
+      </dd>
+    </div>
+    {data.answerSourceUrl && !data.sample && (
+      <div>
+        <dt>公式解答</dt>
+        <dd>
+          <a
+            href={data.answerSourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            公式解答の資料
+          </a>
+        </dd>
+      </div>
+    )}
+    <div>
+      <dt>掲載日</dt>
+      <dd>
+        <time datetime={data.publishedAt}>{data.publishedAt}</time>
+      </dd>
+    </div>
+    <div>
+      <dt>更新日</dt>
+      <dd>
+        <time datetime={data.updatedAt}>{data.updatedAt}</time>
+      </dd>
+    </div>
+  </dl>
+  {data.sourceNote && <p class="source-note">{data.sourceNote}</p>}
+</details>

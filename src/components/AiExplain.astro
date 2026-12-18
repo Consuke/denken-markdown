@@ -1,52 +1,72 @@
 ---
 import type { AiLink } from '../lib/ai-prompt';
-import CopyButton from './CopyButton.astro';
 interface Props {
-  prompt: string;
   links: AiLink[];
   hasAnswer: boolean;
 }
-const { prompt, links, hasAnswer } = Astro.props;
+const { links, hasAnswer } = Astro.props;
 const answerOmitted = hasAnswer && links.some((link) => !link.includesAnswer);
+// 公式解答を入れたURLが上限に収まるときだけ、渡すかどうかを選べるようにする。
+const canToggle = hasAnswer && !answerOmitted;
 ---
 
-<section class="ai-explain" aria-labelledby="ai-explain-title">
+<section
+  class="side-card ai-explain"
+  aria-labelledby="ai-explain-title"
+  data-ai-explain
+>
   <h2 id="ai-explain-title">AIで解説する</h2>
-  <p class="ai-explain-lead">
-    問題文{hasAnswer && !answerOmitted && 'と公式解答'}
-    を入力した状態で、AIの新しいチャットを開きます。内容を確認して送信してください。
-  </p>
+  {canToggle ? (
+    <>
+      <p class="side-lead" data-ai-lead="with-answer">
+        問題文と公式解答を入れた状態で、AIの新しいチャットを開きます。内容を確認して送信してください。
+      </p>
+      <p class="side-lead" data-ai-lead="question-only" hidden>
+        問題文を入れた状態で、AIの新しいチャットを開きます。内容を確認して送信してください。
+      </p>
+    </>
+  ) : (
+    <p class="side-lead">
+      問題文を入れた状態で、AIの新しいチャットを開きます。内容を確認して送信してください。
+    </p>
+  )}
   <ul class="ai-buttons">
     {links.map((link) => (
       <li>
         <a
           class={`ai-button ai-button-${link.id}`}
           href={link.href}
+          data-ai-id={link.id}
+          data-href-question-only={
+            canToggle ? link.questionOnlyHref : undefined
+          }
           target="_blank"
           rel="noopener noreferrer"
           data-ai-service={link.label}
         >
           {link.label}で解説
+          <span aria-hidden="true">↗</span>
         </a>
       </li>
     ))}
   </ul>
+  {canToggle && (
+    <label class="ai-answer-toggle" hidden>
+      <input type="checkbox" checked data-ai-answer-toggle />
+      公式解答もAIに渡す
+    </label>
+  )}
   {answerOmitted && (
-    <p class="ai-explain-note">
-      この問題は長いため、ボタンでは問題文だけを渡します。公式解答も含めるときは、下の全文をコピーして貼り付けてください。
+    <p class="side-note">
+      この問題は長いため、ボタンでは問題文だけを渡します。公式解答も含めるときは、「AI用プロンプト」をコピーして貼り付けてください。
     </p>
   )}
-  <details class="ai-prompt">
-    <summary>プロンプトの全文を見る</summary>
-    <textarea
-      id="ai-prompt"
-      readonly
-      rows="10"
-      aria-label="解説用プロンプト"
-    >{prompt}</textarea>
-    <CopyButton section="prompt" label="プロンプトをコピー" />
-  </details>
-  <p class="ai-explain-note">
+  <p class="side-note">
     AIの解説は誤りを含むことがあります。公式解答と照らし合わせて確認してください。
   </p>
 </section>
+
+<script>
+  import { installAiAnswerToggle } from '../lib/question-page';
+  installAiAnswerToggle();
+</script>

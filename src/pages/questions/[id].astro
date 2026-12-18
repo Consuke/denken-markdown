@@ -4,6 +4,9 @@ import QuestionMeta from '../../components/QuestionMeta.astro';
 import CopyButton from '../../components/CopyButton.astro';
 import AnswerDisclosure from '../../components/AnswerDisclosure.astro';
 import AiExplain from '../../components/AiExplain.astro';
+import CopyPanel from '../../components/CopyPanel.astro';
+import ExamNav from '../../components/ExamNav.astro';
+import SourceDetails from '../../components/SourceDetails.astro';
 import { buildAiLinks } from '../../lib/ai-prompt';
 import { getVisibleQuestions, type Question } from '../../lib/questions';
 import { extractSections } from '../../lib/markdown-export';
@@ -16,6 +19,16 @@ import { questionDescription, relatedQuestions } from '../../lib/question-info';
 import ArticleList from '../../components/ArticleList.astro';
 import { getVisibleArticles } from '../../lib/articles';
 import { articlesForQuestion } from '../../lib/article-model';
+import {
+  answerName,
+  examSiblings,
+  questionFacts,
+  questionFactsText,
+  questionNumberLabel,
+  shortTitle,
+  stageShortLabel,
+} from '../../lib/question-facts';
+import { subjects, topics } from '../../lib/taxonomy';
 
 export async function getStaticPaths() {
   return (await getVisibleQuestions()).map((question) => ({
@@ -50,12 +63,38 @@ const ai = buildAiLinks(
   },
   origin,
 );
+const label = answerName(question.data);
 const payload = safeJson({
   question: sections.question.markdown,
-  ...(sections.answer ? { answer: sections.answer.markdown } : {}),
+  ...(sections.answer
+    ? {
+        answer: sections.answer.markdown,
+        questionWithAnswer: [
+          '# 問題',
+          '',
+          sections.question.markdown.trim(),
+          '',
+          `# ${label}`,
+          '',
+          sections.answer.markdown.trim(),
+          '',
+        ].join('\n'),
+      }
+    : {}),
   prompt: ai.prompt,
 });
-const related = relatedQuestions(question, await getVisibleQuestions());
+const visible = await getVisibleQuestions();
+const related = relatedQuestions(question, visible);
+const siblings = examSiblings(question, visible);
+const facts = questionFacts(question);
+const title = shortTitle(question.data.title);
+const numberLabel = questionNumberLabel(question.data);
+const mobileSummary = [
+  facts.parts > 0 && `小問${facts.parts}問`,
+  facts.figures > 0 && `図${facts.figures}点`,
+]
+  .filter(Boolean)
+  .join('・');
 const articles = articlesForQuestion(question.id, await getVisibleArticles());
 ---
 
@@ -63,6 +102,7 @@ const articles = articlesForQuestion(question.id, await getVisibleArticles());
   title={question.data.title}
   description={questionDescription(question.data)}
   noindex={!hasOriginalExplanation(question.body ?? '')}
+  bodyClass="question-page"
 >
   <Breadcrumbs
     items={[
@@ -72,74 +112,171 @@ const articles = articlesForQuestion(question.id, await getVisibleArticles());
         href: `/years/${question.data.year}/`,
       },
       {
-        label:
-          '問' +
-          question.data.questionNumber +
-          (question.data.partNumber
-            ? ' (' + question.data.partNumber + ')'
-            : ''),
+        label: `${stageShortLabel(question.data.examStage)} ${subjects[question.data.subject].label} ${numberLabel}`,
       },
     ]}
   />
-  <article class="reading-width">
-    <header class="question-heading">
-      <h1>{question.data.title}</h1>
-      <QuestionMeta question={question} />
-    </header>
-    <AiExplain
-      prompt={ai.prompt}
-      links={ai.links}
-      hasAnswer={Boolean(sections.answer)}
-    />
-    <noscript>
-      <p class="notice">
-        コピー機能にはJavaScriptが必要です。本文とAIで解説するボタンはそのまま使えます。
+  <div class="question-layout">
+    <div class="question-main">
+      <article class="card question-card" aria-labelledby="question-h1">
+        <header class="question-heading">
+          <QuestionMeta question={question} />
+          <h1 id="question-h1">{title}</h1>
+          {questionFactsText(question) && (
+            <p class="question-facts">{questionFactsText(question)}</p>
+          )}
+          {question.data.sample && (
+            <p class="sample-notice">
+              架空のサンプルです。公式過去問ではありません。
+            </p>
+          )}
+          {(siblings.previous || siblings.next) && (
+            <nav class="mobile-pager" aria-label="前後の問題へ移動">
+              {siblings.previous ? (
+                <a href={`/questions/${siblings.previous.id}/`}>
+                  ← {questionNumberLabel(siblings.previous.data)}
+                </a>
+              ) : (
+                <span />
+              )}
+              <span class="mobile-pager-summary">{mobileSummary}</span>
+              {siblings.next ? (
+                <a href={`/questions/${siblings.next.id}/`}>
+                  {questionNumberLabel(siblings.next.data)} →
+                </a>
+              ) : (
+                <span />
+              )}
+            </nav>
+          )}
+        </header>
+        <section
+          aria-labelledby="question-title"
+          id="question"
+          class="question-body"
+        >
+          <div class="section-heading">
+            <h2 id="question-title">問題</h2>
+            <CopyButton
+              section="question"
+              variant="icon"
+              label="問題文のMarkdownをコピー"
+            />
+          </div>
+          <div class="prose question-prose" set:html={questionHtml} />
+        </section>
+      </article>
+      {sections.answer && (
+        <AnswerDisclosure label={label}>
+          <Fragment set:html={answerHtml} />
+        </AnswerDisclosure>
+      )}
+      {sections.explanation && (
+        <section
+          aria-labelledby="explanation-title"
+          class="card explanation"
+          id="explanation"
+        >
+          <h2 id="explanation-title">独自解説</h2>
+          <div class="prose" set:html={explanationHtml} />
+        </section>
+      )}
+      {knowledgeHtml && (
+        <section class="card knowledge" aria-labelledby="knowledge-title">
+          <h2 id="knowledge-title">関連知識</h2>
+          <div class="prose" set:html={knowledgeHtml} />
+        </section>
+      )}
+      {(siblings.previous || siblings.next) && (
+        <nav class="pager" aria-label="前後の問題">
+          {siblings.previous ? (
+            <a class="pager-link" href={`/questions/${siblings.previous.id}/`}>
+              <span class="pager-label">
+                ← 前の問題　{questionNumberLabel(siblings.previous.data)}
+              </span>
+              <span class="pager-title">
+                {shortTitle(siblings.previous.data.title)}
+              </span>
+            </a>
+          ) : (
+            <span />
+          )}
+          {siblings.next ? (
+            <a
+              class="pager-link pager-next"
+              href={`/questions/${siblings.next.id}/`}
+            >
+              <span class="pager-label">
+                次の問題　{questionNumberLabel(siblings.next.data)} →
+              </span>
+              <span class="pager-title">
+                {shortTitle(siblings.next.data.title)}
+              </span>
+            </a>
+          ) : (
+            <span />
+          )}
+        </nav>
+      )}
+      {articles.length > 0 && (
+        <section
+          class="plain-section"
+          aria-labelledby="question-articles-title"
+        >
+          <h2 id="question-articles-title">この問題を理解するための記事</h2>
+          <ArticleList articles={articles} headingLevel={3} />
+        </section>
+      )}
+      {related.length > 0 && (
+        <section class="plain-section" aria-labelledby="related-title">
+          <h2 id="related-title">
+            同じ分野（
+            {question.data.topics
+              .map((topic) => topics[topic].label)
+              .join('・')}
+            ）の問題
+          </h2>
+          <QuestionList questions={related} />
+        </section>
+      )}
+      <p class="correction-link">
+        <a href={`/corrections/?question=${question.id}`}>訂正を依頼する</a>
       </p>
-    </noscript>
-    <section aria-labelledby="question-title" id="question">
-      <div class="section-heading">
-        <h2 id="question-title">問題</h2>
-        <CopyButton section="question" label="問題文のMarkdownをコピー" />
-      </div>
-      <div class="prose" set:html={questionHtml} />
-    </section>
-    {sections.answer && (
-      <AnswerDisclosure>
-        <Fragment set:html={answerHtml} />
-      </AnswerDisclosure>
-    )}
-    {sections.explanation && (
-      <section
-        aria-labelledby="explanation-title"
-        class="explanation"
-        id="explanation"
+    </div>
+    <aside class="question-side" aria-label="AI解説・コピー・同じ年度の問題">
+      <AiExplain links={ai.links} hasAnswer={Boolean(sections.answer)} />
+      <CopyPanel
+        prompt={ai.prompt}
+        hasAnswer={Boolean(sections.answer)}
+        answerLabel={label}
+      />
+      <ExamNav current={question} groups={siblings.groups} />
+      <SourceDetails question={question} />
+    </aside>
+  </div>
+  <nav class="mobile-actions" aria-label="この問題の操作">
+    {ai.links.map((link) => (
+      <a
+        class="mobile-action-ai"
+        href={link.href}
+        data-ai-shortcut={link.id}
+        target="_blank"
+        rel="noopener noreferrer"
       >
-        <h2 id="explanation-title">独自解説</h2>
-        <div class="prose" set:html={explanationHtml} />
-      </section>
-    )}
-    {knowledgeHtml && (
-      <section aria-labelledby="knowledge-title">
-        <h2 id="knowledge-title">関連知識</h2>
-        <div class="prose" set:html={knowledgeHtml} />
-      </section>
-    )}
-    {articles.length > 0 && (
-      <section aria-labelledby="question-articles-title">
-        <h2 id="question-articles-title">この問題を理解するための記事</h2>
-        <ArticleList articles={articles} headingLevel={3} />
-      </section>
-    )}
-    {related.length > 0 && (
-      <section aria-labelledby="related-title">
-        <h2 id="related-title">同じ分野の問題</h2>
-        <QuestionList questions={related} headingLevel={3} />
-      </section>
-    )}
-    <p class="correction-link">
-      <a href={`/corrections/?question=${question.id}`}>訂正を依頼する</a>
-    </p>
-  </article>
+        {link.label}
+      </a>
+    ))}
+    <button
+      type="button"
+      class="mobile-action-copy"
+      data-copy-sheet
+      aria-controls="copy-panel"
+      aria-expanded="false"
+      hidden
+    >
+      <span data-copy-sheet-label>コピー</span>
+    </button>
+  </nav>
   <p
     id="copy-status"
     class="copy-status"
@@ -154,3 +291,9 @@ const articles = articlesForQuestion(question.id, await getVisibleArticles());
     set:html={payload}
   />
 </BaseLayout>
+
+<script>
+  import { installCopySheet, installFigureZoom } from '../../lib/question-page';
+  installCopySheet();
+  installFigureZoom();
+</script>

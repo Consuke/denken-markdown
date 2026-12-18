@@ -1,0 +1,47 @@
+---
+import type { Question } from '../lib/questions';
+import { examStages, subjects, type Subject } from '../lib/taxonomy';
+import { questionNumberLabel } from '../lib/question-facts';
+interface Props {
+  current: Question;
+  groups: { subject: Subject; questions: Question[] }[];
+}
+const { current, groups } = Astro.props;
+const shortNumber = (question: Question) =>
+  questionNumberLabel(question.data).replace(/^問/, '');
+---
+
+{groups.length > 0 && (
+  <nav class="side-card exam-nav" aria-labelledby="exam-nav-title">
+    <h2 id="exam-nav-title">
+      {current.data.year}年度 {examStages[current.data.examStage].label}
+    </h2>
+    {groups.map((group) => (
+      <>
+        <p class="exam-nav-subject">{subjects[group.subject].label}</p>
+        <ul class="exam-nav-grid">
+          {group.questions.map((question) => (
+            <li>
+              {question.id === current.id ? (
+                <span
+                  aria-current="page"
+                  aria-label={`${subjects[group.subject].label} ${questionNumberLabel(question.data)}（表示中）`}
+                >
+                  {shortNumber(question)}
+                </span>
+              ) : (
+                <a
+                  href={`/questions/${question.id}/`}
+                  aria-label={`${subjects[group.subject].label} ${questionNumberLabel(question.data)}`}
+                  title={question.data.title}
+                >
+                  {shortNumber(question)}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </>
+    ))}
+  </nav>
+)}

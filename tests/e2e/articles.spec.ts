@@ -12,10 +12,20 @@ test('ヘッダーから記事一覧・記事・関連問題・次の記事へ�
   page,
 }) => {
   await page.goto('/');
-  await page
-    .getByRole('navigation', { name: 'メインナビゲーション' })
-    .getByRole('link', { name: '解説記事' })
-    .click();
+  // スマホ幅ではヘッダーのリンクがメニューの中に入る。
+  const menu = page.locator('.mobile-menu > summary');
+  if (await menu.isVisible()) {
+    await menu.click();
+    await page
+      .getByRole('navigation', { name: 'メニュー' })
+      .getByRole('link', { name: '解説記事' })
+      .click();
+  } else {
+    await page
+      .getByRole('navigation', { name: 'メインナビゲーション' })
+      .getByRole('link', { name: '解説記事' })
+      .click();
+  }
   await expect(page).toHaveURL(/\/articles\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     '電験を、もっと直感的に理解する。',

@@ -1,7 +1,21 @@
 ---
 import { getVisibleArticles } from '../lib/articles';
+import Logo from './Logo.astro';
+interface Props {
+  /** ヘッダーに検索欄を出す（トップは本文に大きな検索欄があるため出さない）。 */
+  search?: boolean;
+}
+const { search = true } = Astro.props;
 // 公開記事が0件のときは、まだ存在しない一覧ページへのリンクを出さない。
 const hasArticles = (await getVisibleArticles()).length > 0;
+const path = Astro.url.pathname;
+const current = (prefix: string) =>
+  path.startsWith(prefix) ? ('page' as const) : undefined;
+const inQuestions =
+  path.startsWith('/questions/') ||
+  path.startsWith('/years/') ||
+  path.startsWith('/subjects/') ||
+  path.startsWith('/topics/');
 ---
 
 <a class="skip-link" href="#main">
@@ -10,11 +24,95 @@ const hasArticles = (await getVisibleArticles()).length > 0;
 <header class="site-header">
   <div class="shell header-inner">
     <a class="site-title" href="/">
-      電験二種 過去問・解説
+      <Logo />
+      <span>電験二種 過去問・解説</span>
     </a>
-    <nav aria-label="メインナビゲーション">
-      <a href="/questions/">問題一覧</a>
-      {hasArticles && <a href="/articles/">解説記事</a>}
+    {search && (
+      <form
+        class="header-search"
+        action="/questions/"
+        method="get"
+        role="search"
+        aria-label="サイト内の問題"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" />
+        </svg>
+        <input
+          type="search"
+          name="q"
+          aria-label="問題を検索"
+          placeholder="キーワード・分野で検索（例：フェランチ効果）"
+          enterkeyhint="search"
+        />
+      </form>
+    )}
+    <nav class="header-nav" aria-label="メインナビゲーション">
+      <a
+        href="/questions/"
+        aria-current={path === '/questions/' ? 'page' : undefined}
+        class:list={{ active: inQuestions }}
+      >
+        問題一覧
+      </a>
+      {hasArticles && (
+        <a
+          href="/articles/"
+          aria-current={path === '/articles/' ? 'page' : undefined}
+          class:list={{ active: Boolean(current('/articles/')) }}
+        >
+          解説記事
+        </a>
+      )}
     </nav>
+    <div class="header-mobile">
+      <a
+        class="icon-button"
+        href="/questions/#question-search"
+        aria-label="検索"
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" />
+        </svg>
+      </a>
+      <details class="mobile-menu">
+        <summary class="icon-button" aria-label="メニュー">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </summary>
+        <nav class="mobile-menu-panel" aria-label="メニュー">
+          <a href="/questions/">問題一覧</a>
+          {hasArticles && <a href="/articles/">解説記事</a>}
+          <a href="/about/">このサイトについて</a>
+        </nav>
+      </details>
+    </div>
   </div>
 </header>

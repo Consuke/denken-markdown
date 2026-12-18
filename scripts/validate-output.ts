@@ -266,6 +266,20 @@ for (const entry of visible) {
       `${entry.id}: ${ai.links[index]!.label}へのリンクが正しくありません`,
     );
   });
+  const shortcuts = $('a[data-ai-shortcut]');
+  expect(
+    shortcuts.length === aiServices.length &&
+      shortcuts
+        .toArray()
+        .every(
+          (element, index) =>
+            $(element).attr('href') === ai.links[index]!.href &&
+            $(element).attr('data-ai-shortcut') === ai.links[index]!.id &&
+            $(element).attr('target') === '_blank' &&
+            ($(element).attr('rel') ?? '').includes('noopener'),
+        ),
+    `${entry.id}: スマホ下部のAIボタンが正しくありません`,
+  );
   expect(
     $('details#answer').length === (sections.answer ? 1 : 0),
     `${entry.id}: 解答欄の有無が原文と一致しません`,

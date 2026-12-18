@@ -1,6 +1,9 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import '@fontsource/biz-udpgothic/400.css';
+import '@fontsource/biz-udpgothic/700.css';
+import '@fontsource/biz-udpmincho/400.css';
 import '../styles/global.css';
 import 'katex/dist/katex.min.css';
 import { isContentPreview } from '../lib/questions';
@@ -13,12 +16,21 @@ interface Props {
   noindex?: boolean;
   /** 解説記事のページで指定する。OGPと構造化データを記事向けにする */
   article?: { publishedAt: string; updatedAt: string; category: string };
+  /** ヘッダーの検索欄を出すか（トップは本文に検索欄があるため出さない） */
+  headerSearch?: boolean;
+  /** body に付けるクラス（ページ固有のレイアウト用） */
+  bodyClass?: string;
+  /** main を全幅にする（ページ側で .shell を使って幅を決める） */
+  fullWidth?: boolean;
 }
 const {
   title,
   description = defaultDescription,
   noindex = false,
   article,
+  headerSearch = true,
+  bodyClass,
+  fullWidth = false,
 } = Astro.props;
 const canonicalPath = ['/404', '/404/', '/404.html'].includes(
   Astro.url.pathname,
@@ -98,9 +110,9 @@ const preventIndexing =
       ></script>
     )}
   </head>
-  <body>
-    <Header />
-    <main id="main" class="shell" tabindex="-1">
+  <body class={bodyClass}>
+    <Header search={headerSearch} />
+    <main id="main" class={fullWidth ? 'main-full' : 'shell'} tabindex="-1">
       <slot />
     </main>
     <Footer />

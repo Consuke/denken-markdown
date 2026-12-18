@@ -1,0 +1,54 @@
+---
+import CopyButton from './CopyButton.astro';
+interface Props {
+  prompt: string;
+  hasAnswer: boolean;
+  answerLabel: string;
+}
+const { prompt, hasAnswer, answerLabel } = Astro.props;
+---
+
+<section
+  class="side-card copy-panel"
+  id="copy-panel"
+  aria-labelledby="copy-panel-title"
+>
+  <h2 id="copy-panel-title">テキストでコピー</h2>
+  <p class="side-lead">
+    数式が崩れないMarkdown（LaTeX）のままコピーします。好きなAIやノートに貼り付けられます。
+  </p>
+  <div class="copy-rows">
+    <CopyButton
+      section="question"
+      variant="row"
+      text="問題文"
+      label="問題文をコピー"
+    />
+    {hasAnswer && (
+      <CopyButton
+        section="questionWithAnswer"
+        variant="row"
+        text={`問題文＋${answerLabel}`}
+        label={`問題文と${answerLabel}をコピー`}
+      />
+    )}
+    <CopyButton
+      section="prompt"
+      variant="row"
+      text="AI用プロンプト"
+      label="AI用プロンプトをコピー"
+    />
+  </div>
+  <noscript>
+    <p class="side-note">コピー機能にはJavaScriptが必要です。</p>
+  </noscript>
+  <details class="ai-prompt">
+    <summary>プロンプトの全文を見る</summary>
+    <textarea
+      id="ai-prompt"
+      readonly
+      rows="10"
+      aria-label="解説用プロンプト"
+    >{prompt}</textarea>
+  </details>
+</section>
