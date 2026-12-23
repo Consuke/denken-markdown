@@ -2,7 +2,7 @@
 
 電気技術者試験センターの公開PDFから，第二種電気主任技術者一次試験を年度ごとに大問単位で転記しています。各年度とも理論8・電力7・機械8・法規7の30問で，問題文・解答群と公式解答（記号）を収録し，解答には対応する解答群の語句を付記しています。独自解説・関連知識は未作成。ユーザーの判断で，取り込んだ年度は `reviewStatus: published` として公開しています。
 
-[試験センターの公開一覧](https://www.shiken.or.jp/chief/second/qa/)で公開されている一次試験は2020〜2026年度です（2019年度以前は一覧になく，ユーザー提供のPDFが必要）。
+[試験センターの公開一覧](https://www.shiken.or.jp/chief/second/qa/)で公開されている一次試験は，1ページ目が2020〜2026年度，[2ページ目](https://www.shiken.or.jp/chief/second/qa/index_2.html)が2012〜2019年度，[3ページ目](https://www.shiken.or.jp/chief/second/qa/index_3.html)が2009〜2011年度です。
 
 ## 2026年度（令和8年度，2026-08-30実施）
 
@@ -88,6 +88,90 @@
 | 法規 | [20200912_ch_second_q04.pdf](https://www.shiken.or.jp/chief/upload/20200912_ch_second_q04.pdf) | 13       | `93FDE40B47D31D97F969B591D709094567ADC284EB405C77010858A957AF422F` |
 | 解答 | [20200912_ch_second_a01.pdf](https://www.shiken.or.jp/chief/upload/20200912_ch_second_a01.pdf) | 1        | `B09FF53D066D3015DD3AB64245F3495206F5E130EFBE6D84699CBCA9AE032CA1` |
 
+## 2019年度（令和元年度，2019-08-31実施）
+
+2026-12-23取り込み。図14点。
+
+| 科目 | ファイル                                                                                       | ページ数 | SHA-256                                                            |
+| ---- | ---------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------ |
+| 理論 | [20190831_ch_second_q01.pdf](https://www.shiken.or.jp/chief/upload/20190831_ch_second_q01.pdf) | 19       | `2A96B638C9C200C84F0906FC05EA3DF6858561B11848AD15D82011466E243590` |
+| 電力 | [20190831_ch_second_q02.pdf](https://www.shiken.or.jp/chief/upload/20190831_ch_second_q02.pdf) | 13       | `ED3D7303E9BD8663D39CFA7C7DA43996DBF06B988DF5009F5CAEDF1244677140` |
+| 機械 | [20190831_ch_second_q03.pdf](https://www.shiken.or.jp/chief/upload/20190831_ch_second_q03.pdf) | 14       | `EAE8930EF3346C76D9E1C7AA38F76FBE2EC6A0D5E4D736F868783F54095303B4` |
+| 法規 | [20190831_ch_second_q04.pdf](https://www.shiken.or.jp/chief/upload/20190831_ch_second_q04.pdf) | 12       | `4C81C45011B79465AA93FA813CE40E3AB85AF57E6E7FDF359D98E2F455702C1F` |
+| 解答 | [20190831_ch_second_a01.pdf](https://www.shiken.or.jp/chief/upload/20190831_ch_second_a01.pdf) | 1        | `EA9A6377A03024AE2F87F01D3F30F6986502B0B701DAF93F1C3FDFE086DBF2C7` |
+
+## 2018年度（平成30年度，2018-09-01実施）
+
+2026-12-23取り込み。図14点。
+
+| 科目 | ファイル                                                                                       | ページ数 | SHA-256                                                            |
+| ---- | ---------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------ |
+| 理論 | [20180901_ch_second_q01.pdf](https://www.shiken.or.jp/chief/upload/20180901_ch_second_q01.pdf) | 17       | `FB338FA1392381E0792D87DF606E4EA76A3555F298EC1BCDEAE035E18D6B006C` |
+| 電力 | [20180901_ch_second_q02.pdf](https://www.shiken.or.jp/chief/upload/20180901_ch_second_q02.pdf) | 13       | `97741BA0BC97278CD842866B704AD7505572A04857E41D9E144078FC54C4DBE4` |
+| 機械 | [20180901_ch_second_q03.pdf](https://www.shiken.or.jp/chief/upload/20180901_ch_second_q03.pdf) | 14       | `47A8FA0004FE294B031B68D7E6250BA05FBC8B6016524C794A99DE8A5887D613` |
+| 法規 | [20180901_ch_second_q04.pdf](https://www.shiken.or.jp/chief/upload/20180901_ch_second_q04.pdf) | 12       | `0EAE4E702635A37190CB31400464D3725D9190679A456AF4D1B5F9CABC40AC54` |
+| 解答 | [20180901_ch_second_a01.pdf](https://www.shiken.or.jp/chief/upload/20180901_ch_second_a01.pdf) | 1        | `801D967B512BA8E1F09FFE936A758FC8720C05D0E64A87787C22C1796E2ED201` |
+
+## 2017年度（平成29年度，2017-09-02実施）
+
+2026-12-23取り込み。図24点。
+
+| 科目 | ファイル                                                                                       | ページ数 | SHA-256                                                            |
+| ---- | ---------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------ |
+| 理論 | [20170902_ch_second_q01.pdf](https://www.shiken.or.jp/chief/upload/20170902_ch_second_q01.pdf) | 19       | `993CD1A289B3658AFDBE61D7EC3CAA56219564A6198AADDD721074112226B95F` |
+| 電力 | [20170902_ch_second_q02.pdf](https://www.shiken.or.jp/chief/upload/20170902_ch_second_q02.pdf) | 13       | `604F9B69312B23CD4AA20734FC75789048E4B32DF65D2A8DF168E60B5DC3DCE6` |
+| 機械 | [20170902_ch_second_q03.pdf](https://www.shiken.or.jp/chief/upload/20170902_ch_second_q03.pdf) | 15       | `7FBEA96804C7A947395408986A16CF04353C7E657FB98B96CA3CAE21A6CFD7BE` |
+| 法規 | [20170902_ch_second_q04.pdf](https://www.shiken.or.jp/chief/upload/20170902_ch_second_q04.pdf) | 13       | `6A7187A150334EA7CE7CB021F412D0125B84F6C3C18B6FAAA29781DC012C3698` |
+| 解答 | [20170902_ch_second_a01.pdf](https://www.shiken.or.jp/chief/upload/20170902_ch_second_a01.pdf) | 1        | `12FBDB81FEDAB458742EC1739E16EA76DE287644557D6DD680B8DB56E138C4BC` |
+
+## 2016年度（平成28年度，2016-09-03実施）
+
+2026-12-23取り込み。図13点。
+
+| 科目 | ファイル                                                                                       | ページ数 | SHA-256                                                            |
+| ---- | ---------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------ |
+| 理論 | [20160903_ch_second_q01.pdf](https://www.shiken.or.jp/chief/upload/20160903_ch_second_q01.pdf) | 19       | `A6B1FC89A4308C1575D34DA5DDA1578ADE2C8E74993DE97FFF2AE58F8F8ECD39` |
+| 電力 | [20160903_ch_second_q02.pdf](https://www.shiken.or.jp/chief/upload/20160903_ch_second_q02.pdf) | 13       | `DE1D2695B5529CC8FDD05B602DA5761D366457827A32C8E4316E2B0DE8A5A75D` |
+| 機械 | [20160903_ch_second_q03.pdf](https://www.shiken.or.jp/chief/upload/20160903_ch_second_q03.pdf) | 14       | `7B1A8B3EF131792D6AEE46DF5FAB9C4BC0B5247314575908C94AA272B8EE8D70` |
+| 法規 | [20160903_ch_second_q04.pdf](https://www.shiken.or.jp/chief/upload/20160903_ch_second_q04.pdf) | 13       | `C2C88A8F723A110B717D7FEE5819CECE939C3BB5A34E38BFF7C6D6EA8DD60B6B` |
+| 解答 | [20160903_ch_second_a01.pdf](https://www.shiken.or.jp/chief/upload/20160903_ch_second_a01.pdf) | 1        | `98DAE2796C0BB90BD528AED5E1A95EB3E5EF47FB301740DC49EB0E8A0AE57768` |
+
+## 2015年度（平成27年度，2015-09-05実施）
+
+2026-12-23取り込み。図19点。
+
+| 科目 | ファイル                                                                                       | ページ数 | SHA-256                                                            |
+| ---- | ---------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------ |
+| 理論 | [20150905_ch_second_q01.pdf](https://www.shiken.or.jp/chief/upload/20150905_ch_second_q01.pdf) | 19       | `0D09EABB948A39D33FBA4F9EFEB42A92E626B5E9D4B4EAB8183315B6871C3A67` |
+| 電力 | [20150905_ch_second_q02.pdf](https://www.shiken.or.jp/chief/upload/20150905_ch_second_q02.pdf) | 13       | `A0C077F638CBA8ABE26E3F5E344EE1755F8ED8C6676E8D21487D42DBE19ECCB4` |
+| 機械 | [20150905_ch_second_q03.pdf](https://www.shiken.or.jp/chief/upload/20150905_ch_second_q03.pdf) | 14       | `A71CF1539A9C3221F5DB1A4ABE0096EDA6179348E0AFBB84D8E6E8354EA0A9C5` |
+| 法規 | [20150905_ch_second_q04.pdf](https://www.shiken.or.jp/chief/upload/20150905_ch_second_q04.pdf) | 13       | `3973E78E10148991DE10F52F7DF78F39F452B75EF082066B592F4C564F63273D` |
+| 解答 | [20150905_ch_second_a01.pdf](https://www.shiken.or.jp/chief/upload/20150905_ch_second_a01.pdf) | 1        | `787CE91298A377A86A1A2C63055C79C466D32FF17827BF00A295841CDB6EF4B1` |
+
+## 2014年度（平成26年度，2014-09-06実施）
+
+2026-12-23取り込み。図16点。
+
+| 科目 | ファイル                                                                                       | ページ数 | SHA-256                                                            |
+| ---- | ---------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------ |
+| 理論 | [20140906_ch_second_q01.pdf](https://www.shiken.or.jp/chief/upload/20140906_ch_second_q01.pdf) | 19       | `3E1742E9189CD8A71FC67B804BB9AFDBCD91D8ADF442D8515B060915F2BE59AE` |
+| 電力 | [20140906_ch_second_q02.pdf](https://www.shiken.or.jp/chief/upload/20140906_ch_second_q02.pdf) | 13       | `9E7A8191E381B1ADB736A03ACA59F0460D054175B927EF9C40D8E6364E69D02C` |
+| 機械 | [20140906_ch_second_q03.pdf](https://www.shiken.or.jp/chief/upload/20140906_ch_second_q03.pdf) | 15       | `E4901EED7F7B2A627F54F1F15C2D3F0033AD26EC93272AAB99A302F35D8DA0CB` |
+| 法規 | [20140906_ch_second_q04.pdf](https://www.shiken.or.jp/chief/upload/20140906_ch_second_q04.pdf) | 13       | `6F3DDAD2AEFB43817741279331A5C6A202B99E50D630D5EBD530808FDACD6E23` |
+| 解答 | [20140906_ch_second_a01.pdf](https://www.shiken.or.jp/chief/upload/20140906_ch_second_a01.pdf) | 1        | `BF9D529A8A4FAF2E537049990CB3F4F24540BCDAC2EC1298E6092DC1C146932B` |
+
+## 2013年度（平成25年度，2013-08-31実施）
+
+2026-12-23取り込み。図13点。
+
+| 科目 | ファイル                                                                                       | ページ数 | SHA-256                                                            |
+| ---- | ---------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------ |
+| 理論 | [20130831_ch_second_q01.pdf](https://www.shiken.or.jp/chief/upload/20130831_ch_second_q01.pdf) | 19       | `652DB66DB86A2D4A341264931ED0B34837E1CDD158FCD5819DB43934D9F6C089` |
+| 電力 | [20130831_ch_second_q02.pdf](https://www.shiken.or.jp/chief/upload/20130831_ch_second_q02.pdf) | 11       | `A8E0700488E6CE0EA9891D29BD3565070ADC52A0D53BBFAE721C933AF642DD41` |
+| 機械 | [20130831_ch_second_q03.pdf](https://www.shiken.or.jp/chief/upload/20130831_ch_second_q03.pdf) | 15       | `1BB4D8BEB2C68EC3EA4CF615D287C9743B87C1E0FF1CF9D61C1E028A6C4AD800` |
+| 法規 | [20130831_ch_second_q04.pdf](https://www.shiken.or.jp/chief/upload/20130831_ch_second_q04.pdf) | 14       | `9BA2F9FC6C33300AD6B259428BD2C58A48A227431B33EE42D573E74A360E8212` |
+| 解答 | [20130831_ch_second_a01.pdf](https://www.shiken.or.jp/chief/upload/20130831_ch_second_a01.pdf) | 1        | `385E00629B707CE0F1F40EBD90781674A5C330560EB7E87C8493FD2EE4FF4C61` |
+
 ## ファイル
 
 `src/content/questions/<year>-primary-<subject>-q<NN>.md`（subjectは `theory` / `power` / `machine` / `law`）。各ファイルの `sourceUrl` に原本PDFのページ、`sourceNote` に冊子ページを記録しています。図は原本から切り出したPNGで `src/assets/question-diagrams/<year>/<year>-primary-*.png`。
@@ -101,3 +185,6 @@
 - 理論・機械の問7・問8は選択問題で、その旨を各問の冒頭に引用で記載。
 - 表紙・答案用紙記入上の注意・配点の見出しは省略。
 - 原本PDFのテキスト層は、CenturyOldstyleフォントのΩ・η・ε・σなどの記号が抽出されない。理論・機械は全ページを画像で確認して転記し、法規の問4の選択肢（5 Ω・1 Ω・2 Ω）も画像で確認した。電力・法規の他の問は抽出テキストから転記しており、公開前に原本との照合が必要。
+- 2013〜2019年度は問題PDF（q01〜q04）にテキスト層がないため、4科目とも全ページを画像で確認して転記した。解答の記号は解答PDFのテキスト層から取り出し、解答群の語句と機械的に結合した。取り込みテスト（manifestとの照合）はない。
+- 2013〜2019年度の導入文（「選べ」「選びなさい」など）と選択問題の注記は、年度ごとに原本の文言に合わせた。見出し記号「a．」は「a　」、2014年度以降の単位は `[A]` の形で表記し、2013年度の単位は原本どおり `〔A〕` とした。
+- 結合セルのある表（2013年度法規問6）は、結合された区分名を各行に書き下した。
